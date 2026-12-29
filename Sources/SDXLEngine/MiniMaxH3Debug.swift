@@ -67,4 +67,35 @@ extension MiniMaxH3Debug {
         report.append(String(format: "Peak MLX memory %.1f GB", Double(Memory.peakMemory) / 1e9))
         return report.joined(separator: "\n")
     }
+
+    /// ref: text_states, token_tags, vae_latent_mean, dit_input, dit_timestep and dit_output_swift_settings: ComfyUI's
+    /// denoised output of the first step with the posterior mean as reference and no condition noise.
+    public static func runDiT(transformer: URL, ref: URL) throws -> String {
+        let r = try loadArrays(url: ref)
+        let x = r["dit_input"]!.squeezed(axis: 2), sigma = r["dit_timestep"]!.item(Float.self)
+        let reference = r["vae_latent_mean"]!.squeezed(axis: 2), want = r["dit_output_swift_settings"]!.squeezed(axis: 2)
+        let tags = r["token_tags"]!.asArray(Int32.self)
+        let schedule = try MiniMaxH3Model(transformer: transformer, textEncoder: nil, vae: nil, tokenizerDir: transformer.deletingLastPathComponent())
+            .sigmas("simple", steps: 6, shift: nil)
+        let t = try MiniMaxH3Transformer(url: transformer)
+        defer { t.stream.finish() }
+        let prepared = try t.prepare(r["text_states"]!)
+        var report = [String(format: "First step, sigma %.3f -> %.3f, latent %@, reference %@", sigma, schedule[1], "\(x.shape)", "\(reference.shape)")]
+        func step(_ name: String, references: [MLXArray], tags: [Int32]?, against: MLXArray? = nil) throws {
+            Memory.peakMemory = 0
+            let t0 = Date()
+            let v = try t(x, sigma: sigma, next: schedule[1], prepared: prepared, references: references, tags: tags, conditionNoise: 0)
+            report.append(String(format: "  %@ (%.1f s, peak %.1f GB): ", name, Date().timeIntervalSince(t0), Double(Memory.peakMemory) / 1e9)
+                + MossDebug.stats(x - sigma * v, against ?? want))
+        }
+        // precision baseline: the unchanged text-only path against ComfyUI's step without reference or tags
+        // (dit_baseline.safetensors next to ref)
+        if let baseline = try? loadArrays(url: ref.deletingLastPathComponent().appending(path: "dit_baseline.safetensors"))["dit_output_no_reference"] {
+            try step("baseline, no reference or tags vs ComfyUI's", references: [], tags: nil, against: baseline.squeezed(axis: 2))
+        }
+        try step("reference and tags", references: [reference], tags: tags)
+        try step("fault, no reference", references: [], tags: tags)
+        try step("fault, all tags 1", references: [reference], tags: nil)
+        return report.joined(separator: "\n")
+    }
 }

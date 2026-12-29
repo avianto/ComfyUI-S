@@ -33,6 +33,11 @@ func runDevCommandIfRequested(args: [String: String], env: Environment) throws {
         print(try MiniMaxH3Debug.runText(weights: URL(fileURLWithPath: w), tokenizerDir: env.qwen21Tokenizer, ref: URL(fileURLWithPath: ref)))
         exit(0)
     }
+    if let dit = args["h3-dit-test"], let ref = args["ref"] {
+        // Development: MiniMax H3 image model with a reference against ComfyUI (see MiniMaxH3Debug)
+        print(try MiniMaxH3Debug.runDiT(transformer: URL(fileURLWithPath: dit), ref: URL(fileURLWithPath: ref)))
+        exit(0)
+    }
     if let vae = args["h3-vae-test"], let ref = args["ref"] {
         // Development: MiniMax H3 VAE encoder against ComfyUI (see MiniMaxH3Debug)
         print(try MiniMaxH3Debug.runVAE(vae: URL(fileURLWithPath: vae), ref: URL(fileURLWithPath: ref)))

@@ -1,13 +1,16 @@
-// MiniMax H3 Image in Swift: the text-to-image part. Follows ComfyUI's comfy/ldm/minimax/model.py and
-// comfy/text_encoders/minimax.py; the block-wise streaming follows h3-image-mlx
+// MiniMax H3 Image in Swift: text to image, and editing with reference pictures. Follows ComfyUI's
+// comfy/ldm/minimax/model.py and comfy/text_encoders/minimax.py; the block-wise streaming follows h3-image-mlx
 // (https://github.com/Anionex/h3-image-mlx, Apache-2.0).
 //
 // Text: Qwen3-VL-32B cut after layer 50 (27 GB, INT8). It runs once per prompt and is always streamed from disk.
-// Image: 50 blocks, width 5376 (21 GB, INT8), six steps without CFG; streamed for every step.
-// VAE: a transformer decoder that works in tiles (MiniMaxH3VAE.swift).
+// Pictures in the prompt go through its vision tower (FP32, 2.4 GB) for that call.
+// Image: 50 blocks, width 5376 (21 GB, INT8), six steps without CFG; streamed for every step. Reference latents are
+// packed between the text and the image.
+// VAE: a transformer decoder that works in tiles, and a convolutional encoder for references (MiniMaxH3VAE.swift).
 
 import Foundation
 import MLX
+import MLXRandom
 
 // MARK: - Shared pieces
 
@@ -231,7 +234,7 @@ public final class MiniMaxH3Transformer {
     /// What stays the same over all steps of one run.
     final class Prepared {
         let context: MLXArray, text: MLXArray
-        var rope: (rows: Int, columns: Int, cos: MLXArray, sin: MLXArray)?
+        var rope: (grids: [Int], cos: MLXArray, sin: MLXArray)?
         init(context: MLXArray, text: MLXArray) { self.context = context; self.text = text }
     }
 
@@ -279,12 +282,13 @@ public final class MiniMaxH3Transformer {
         let u = x[.ellipsis, 0 ..< n], v = x[.ellipsis, n ..< 2 * n]
         return [concatenated([u * c - v * s, u * s + v * c, x[.ellipsis, (2 * n)...]], axis: -1)]
     }
-    /// x · (1 + scale) + shift with one scale/shift for text rows and one for image rows; a[1]: true = image row
+    /// x · (1 + scale) + shift with a scale and shift each for text, image and reference rows (in that order);
+    /// a[1]: image or picture row (tag 0), a[2]: reference row
     private static let modulate: ([MLXArray]) -> [MLXArray] = compile { (a: [MLXArray]) -> [MLXArray] in
-        [a[0] * (1 + which(a[1], a[2], a[3])) + which(a[1], a[4], a[5])]
+        [a[0] * (1 + which(a[1], which(a[2], a[5], a[4]), a[3])) + which(a[1], which(a[2], a[8], a[7]), a[6])]
     }
     private static let addGated: ([MLXArray]) -> [MLXArray] = compile { (a: [MLXArray]) -> [MLXArray] in
-        [a[0] + a[1] * which(a[2], a[3], a[4])]
+        [a[0] + a[1] * which(a[2], which(a[3], a[6], a[5]), a[4])]
     }
 
     /// Point of the time curve at t = 1 − sigma, linear between the table's rows.
@@ -301,19 +305,22 @@ public final class MiniMaxH3Transformer {
         return (matmul(coordinates, w.T) + b).reshaped(rows, parts, dim)
     }
 
-    /// Rotary angles of [text | image]: text counts along the first axis, the image sits behind it on a grid whose size
-    /// depends only on the aspect ratio.
-    private func angles(text: Int, rows: Int, columns: Int) -> (cos: MLXArray, sin: MLXArray) {
-        let area = (Double(rows) * Double(columns)).squareRoot()
-        func axis(_ n: Int) -> [Float] {
-            let ratio = Double(n) / area
-            return (0 ..< n).map { Float((Double($0) * (ratio / Double(n)) + (1 - ratio) / 2) * 32) }
-        }
-        let ys = axis(rows), xs = axis(columns)
+    /// Rotary angles of [text | references | image]: text counts along the first axis. Each picture sits on a grid whose
+    /// size depends only on its aspect ratio, reference k at time text + k and the image behind the references
+    /// (ComfyUI PackedLayout).
+    private func angles(text: Int, grids: [(rows: Int, columns: Int)]) -> (cos: MLXArray, sin: MLXArray) {
         var p: [Float] = []
-        p.reserveCapacity((text + rows * columns) * 3)
+        p.reserveCapacity((text + grids.reduce(0) { $0 + $1.rows * $1.columns }) * 3)
         for i in 0 ..< text { p += [Float(i), 0, 0] }
-        for y in ys { for x in xs { p += [Float(text), y, x] } }
+        for (k, grid) in grids.enumerated() {
+            let area = (Double(grid.rows) * Double(grid.columns)).squareRoot()
+            func axis(_ n: Int) -> [Float] {
+                let ratio = Double(n) / area
+                return (0 ..< n).map { Float((Double($0) * (ratio / Double(n)) + (1 - ratio) / 2) * 32) }
+            }
+            let ys = axis(grid.rows), xs = axis(grid.columns)
+            for y in ys { for x in xs { p += [Float(text + k), y, x] } }
+        }
         let n = p.count / 3
         let a = (MLXArray(p, [n, 3, 1]) * fixed["rope.inv_freq"]!.dense(.float32)).reshaped(1, 1, n, -1)
         return (cos(a).asType(h3Float), sin(a).asType(h3Float))
@@ -338,23 +345,52 @@ public final class MiniMaxH3Transformer {
     }
 
     /// ComfyUI velocity for a latent [1, 24, H/16, W/16]. `next`: sigma after this step.
-    func callAsFunction(_ latent: MLXArray, sigma: Float, next: Float, prepared: Prepared, skipLayers: Set<Int> = []) throws -> MLXArray {
+    /// `references`: normalized reference latents [1, 24, h, w] with even sides. They are packed between the text and the
+    /// image at every step, at time max(t, 0.999), mixed with `conditionNoise` of fixed noise (ComfyUI
+    /// visual_cond_noise_aug 0.999; 0 turns it off). `tags`: adaLN tags of the text rows (picture blocks 0, text 1).
+    func callAsFunction(_ latent: MLXArray, sigma: Float, next: Float, prepared: Prepared, references: [MLXArray] = [],
+                        tags: [Int32]? = nil, conditionNoise: Float = 0.001, skipLayers: Set<Int> = []) throws -> MLXArray {
         // odd latent sides are continued from the other edge (ComfyUI pad_to_patch_size, circular)
         let h0 = latent.dim(2), w0 = latent.dim(3)
         var z = latent.asType(.float32)
         if h0 % 2 == 1 { z = concatenated([z, z[0..., 0..., ..<1]], axis: 2) }
         if w0 % 2 == 1 { z = concatenated([z, z[0..., 0..., 0..., ..<1]], axis: 3) }
-        let rows = z.dim(2) / 2, columns = z.dim(3) / 2, textCount = prepared.text.dim(1), count = textCount + rows * columns
-        let patches = z.reshaped(24, rows, 2, columns, 2).transposed(1, 3, 0, 2, 4).reshaped(1, rows * columns, 96)
-        if prepared.rope?.rows != rows || prepared.rope?.columns != columns {
-            let a = angles(text: textCount, rows: rows, columns: columns)
+        let rows = z.dim(2) / 2, columns = z.dim(3) / 2, textCount = prepared.text.dim(1)
+        if let tags, tags.count != textCount {
+            throw SDXLError.unsupported("MiniMax H3: \(tags.count) token tags for \(textCount) text tokens.")
+        }
+        var patches: [MLXArray] = [], grids: [(rows: Int, columns: Int)] = []
+        for reference in references {
+            guard reference.ndim == 4, reference.dim(1) == 24, reference.dim(2) % 2 == 0, reference.dim(3) % 2 == 0 else {
+                throw SDXLError.unsupported("MiniMax H3: reference latents must be [1, 24, h, w] with even sides (\(reference.shape)).")
+            }
+            let g = (rows: reference.dim(2) / 2, columns: reference.dim(3) / 2)
+            var p = reference.asType(.float32).reshaped(24, g.rows, 2, g.columns, 2).transposed(1, 3, 0, 2, 4).reshaped(1, g.rows * g.columns, 96)
+            // every reference restarts the same noise, as in ComfyUI
+            if conditionNoise > 0 { p = p * (1 - conditionNoise) + MLXRandom.normal(p.shape, key: MLXRandom.key(0)) * conditionNoise }
+            patches.append(p)
+            grids.append(g)
+        }
+        let targetStart = textCount + grids.reduce(0) { $0 + $1.rows * $1.columns }, count = targetStart + rows * columns
+        patches.append(z.reshaped(24, rows, 2, columns, 2).transposed(1, 3, 0, 2, 4).reshaped(1, rows * columns, 96))
+        grids.append((rows, columns))
+        let gridKey = grids.flatMap { [$0.rows, $0.columns] }
+        if prepared.rope?.grids != gridKey {
+            let a = angles(text: textCount, grids: grids)
             eval(a.cos, a.sin)
-            prepared.rope = (rows, columns, a.cos, a.sin)
+            prepared.rope = (gridKey, a.cos, a.sin)
         }
         let rope = (cos: prepared.rope!.cos, sin: prepared.rope!.sin)
-        let isImage = (MLXArray(0 ..< count) .>= MLXArray(Int32(textCount))).reshaped(1, count, 1)
+        var visualRows = [Bool](repeating: true, count: count)
+        for i in 0 ..< textCount { visualRows[i] = tags?[i] == 0 }
+        let isVisual = MLXArray(visualRows).reshaped(1, count, 1)
+        let index = MLXArray(0 ..< count)
+        let isReference = ((index .>= MLXArray(Int32(textCount))) .&& (index .< MLXArray(Int32(targetStart)))).reshaped(1, count, 1)
+        // modulation rows: time * 3 + tag (image 0, text 1); references run at t = max(t, 0.999)
         let time = timeCoordinates(sigma)
-        var x = concatenated([prepared.text, h3Linear(fixed, "video_patch_proj", patches).asType(h3Float)], axis: 1)
+        let coordinates = references.isEmpty ? time : concatenated([time, timeCoordinates(1 - max(1 - sigma, 0.999))], axis: 0)
+        let referenceRow = references.isEmpty ? 0 : 3
+        var x = concatenated([prepared.text, h3Linear(fixed, "video_patch_proj", concatenated(patches, axis: 1)).asType(h3Float)], axis: 1)
         let order = (0 ..< layers).filter { !skipLayers.contains($0) }
         var flight = InFlight()
         for (position, i) in order.enumerated() {
@@ -364,17 +400,17 @@ public final class MiniMaxH3Transformer {
             if position + 1 < order.count { stream.prefetch("blocks.\(order[position + 1]).", skip: ".adaln_proj.") }
             else if next > 0 { stream.prefetch("blocks.\(order[0]).", skip: ".adaln_proj.") }
             applyLoRAs(to: &w, prefix: prefix)
-            // rows: image 0, text 1, audio 2; parts: shift, scale, gate of the attention, then of the feed-forward
-            let m = modulation("blocks.\(i)", time, rows: 3, parts: 6).asType(h3Float)
-            func part(_ k: Int) -> [MLXArray] { [m[0, k], m[1, k]] }
-            var h = Self.modulate([h3Norm(x, w, "norm1", eps: 1e-5), isImage] + part(1) + part(0))[0]
-            x = Self.addGated([x, attention(w, h, rope: rope), isImage] + part(2))[0]
-            h = Self.modulate([h3Norm(x, w, "norm2", eps: 1e-5), isImage] + part(4) + part(3))[0]
-            x = Self.addGated([x, feedForward(w, h), isImage] + part(5))[0]
+            // rows per time: image 0, text 1, audio 2; parts: shift, scale, gate of the attention, then of the feed-forward
+            let m = modulation("blocks.\(i)", coordinates, rows: references.isEmpty ? 3 : 6, parts: 6).asType(h3Float)
+            func part(_ k: Int) -> [MLXArray] { [m[1, k], m[0, k], m[referenceRow, k]] }
+            var h = Self.modulate([h3Norm(x, w, "norm1", eps: 1e-5), isVisual, isReference] + part(1) + part(0))[0]
+            x = Self.addGated([x, attention(w, h, rope: rope), isVisual, isReference] + part(2))[0]
+            h = Self.modulate([h3Norm(x, w, "norm2", eps: 1e-5), isVisual, isReference] + part(4) + part(3))[0]
+            x = Self.addGated([x, feedForward(w, h), isVisual, isReference] + part(5))[0]
             flight.push(x)
         }
         let last = modulation("final_layer", time, rows: 1, parts: 2)
-        let y = h3Norm(x[0..., textCount...], fixed, "final_layer.norm", eps: 1e-5).asType(.float32) * (1 + last[0, 1]) + last[0, 0]
+        let y = h3Norm(x[0..., targetStart...], fixed, "final_layer.norm", eps: 1e-5).asType(.float32) * (1 + last[0, 1]) + last[0, 0]
         let (weight, bias) = head(sigma, next)
         let out = (matmul(y, weight.T) + bias).reshaped(rows, columns, 24, 2, 2).transposed(2, 0, 3, 1, 4).reshaped(1, 24, rows * 2, columns * 2)
         let v = -out[0..., 0..., ..<h0, ..<w0]
@@ -488,7 +524,17 @@ public final class MiniMaxH3Model: FlowImageModel, ScheduledFlowModel {
         }
     }
 
+    public var supportsReferences: Bool { true }
+
+    /// adaLN tags of each text context whose prompt holds pictures (picture blocks 0, text 1), set before sampling.
+    /// A context without an entry is all text.
+    public var tokenTags: [(context: MLXArray, tags: [Int32])] = []
+
     public func velocity(_ x: MLXArray, sigma: Float, context: MLXArray, skipLayers: Set<Int>) -> MLXArray {
+        velocity(x, sigma: sigma, context: context, references: [], skipLayers: skipLayers)
+    }
+
+    public func velocity(_ x: MLXArray, sigma: Float, context: MLXArray, references: [MLXArray], skipLayers: Set<Int>) -> MLXArray {
         guard failure == nil else { return zeros(like: x) }
         do {
             let p: MiniMaxH3Transformer.Prepared
@@ -499,7 +545,8 @@ public final class MiniMaxH3Model: FlowImageModel, ScheduledFlowModel {
             // the sigma after this step, as ComfyUI finds it: the schedule's entry behind the nearest one
             var next: Float = 0
             if let i = schedule.indices.min(by: { abs(schedule[$0] - sigma) < abs(schedule[$1] - sigma) }) { next = schedule[min(i + 1, schedule.count - 1)] }
-            return try transformer(x, sigma: sigma, next: next, prepared: p, skipLayers: skipLayers)
+            let tags = tokenTags.first(where: { $0.context === context })?.tags
+            return try transformer(x, sigma: sigma, next: next, prepared: p, references: references, tags: tags, skipLayers: skipLayers)
         } catch {
             // reported by checkSampling after this step
             failure = error
