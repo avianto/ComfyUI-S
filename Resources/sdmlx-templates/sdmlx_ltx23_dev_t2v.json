@@ -1,0 +1,512 @@
+{
+ "last_node_id": 9,
+ "last_link_id": 12,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    20,
+    20
+   ],
+   "size": [
+    360,
+    180
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": []
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader"
+   },
+   "widgets_values": [
+    "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "SDMLX_CLIPLoader",
+   "pos": [
+    20,
+    250
+   ],
+   "size": [
+    360,
+    180
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": [
+      1,
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPLoader"
+   },
+   "widgets_values": [
+    "sdmlx/text_encoders/gemma-3-12b-it-4bit.sdmlx",
+    "ltx2"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    440,
+    20
+   ],
+   "size": [
+    400,
+    210
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "A small sailboat crosses a calm alpine lake at sunrise. Gentle water sounds, steady camera."
+   ],
+   "title": "Positive Prompt"
+  },
+  {
+   "id": 4,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    440,
+    280
+   ],
+   "size": [
+    360,
+    180
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Negative Prompt (Dev only)"
+  },
+  {
+   "id": 5,
+   "type": "SDMLX_LTX2Conditioning",
+   "pos": [
+    900,
+    20
+   ],
+   "size": [
+    360,
+    280
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 3
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "links": [
+      6
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_LTX2Conditioning"
+   },
+   "widgets_values": [
+    704,
+    448,
+    49,
+    24.0,
+    1.0
+   ]
+  },
+  {
+   "id": 6,
+   "type": "SDMLXLTX2Sampler",
+   "pos": [
+    1320,
+    20
+   ],
+   "size": [
+    350,
+    330
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 5
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 6
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 7
+    },
+    {
+     "name": "latent_image",
+     "type": "mlx_latent",
+     "link": 8
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "frames",
+     "type": "IMAGE",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": []
+    },
+    {
+     "name": "last_frame",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXLTX2Sampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    "model standard",
+    30,
+    3.0,
+    1.0
+   ]
+  },
+  {
+   "id": 7,
+   "type": "CreateVideo",
+   "pos": [
+    1720,
+    260
+   ],
+   "size": [
+    360,
+    180
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24.0
+   ]
+  },
+  {
+   "id": 8,
+   "type": "SaveVideo",
+   "pos": [
+    2140,
+    20
+   ],
+   "size": [
+    460,
+    380
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 12
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "SDMLX_LTX23/dev_t2v",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "Note",
+   "pos": [
+    20,
+    920
+   ],
+   "size": [
+    790,
+    800
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "LTX-2.3: Text to Video (Dev, 30 Steps)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nThe Dev model uses 30 steps and CFG 3. It runs more slowly than distilled, follows the prompt more closely and uses the negative prompt.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+   ],
+   "title": "LTX-2.3 — Start Here"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "mlx_clip"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   0,
+   "mlx_clip"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "mlx_conditioning"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "mlx_conditioning"
+  ],
+  [
+   5,
+   1,
+   0,
+   6,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   1,
+   "mlx_conditioning"
+  ],
+  [
+   7,
+   5,
+   1,
+   6,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   8,
+   5,
+   2,
+   6,
+   3,
+   "mlx_latent"
+  ],
+  [
+   9,
+   1,
+   2,
+   6,
+   4,
+   "mlx_vae"
+  ],
+  [
+   10,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   6,
+   1,
+   7,
+   1,
+   "AUDIO"
+  ],
+  [
+   12,
+   7,
+   0,
+   8,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.65,
+   "offset": [
+    30,
+    30
+   ]
+  },
+  "comfyui_s": {
+   "models": [
+    "ltx23_dev",
+    "gemma3"
+   ]
+  }
+ },
+ "version": 0.4
+}

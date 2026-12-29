@@ -1,0 +1,912 @@
+{
+ "id": "6b1f0c52-5d0a-4c1e-9a55-2f8f6d3f4a02",
+ "revision": 0,
+ "last_node_id": 20,
+ "last_link_id": 17,
+ "nodes": [
+  {
+   "id": 4,
+   "type": "SDMLXKrea2EditGroundedEncode",
+   "pos": [
+    990,
+    30
+   ],
+   "size": [
+    440,
+    300
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "mlx_clip",
+     "link": 1
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prompt"
+     }
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "name": "grounding_px",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grounding_px"
+     }
+    },
+    {
+     "name": "system_prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "system_prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXKrea2EditGroundedEncode"
+   },
+   "widgets_values": [
+    "Place this woman on the green sofa, sitting relaxed with a cup of tea, full body visible.",
+    768,
+    ""
+   ]
+  },
+  {
+   "id": 5,
+   "type": "SDMLXKrea2EditGroundedEncode",
+   "pos": [
+    990,
+    400
+   ],
+   "size": [
+    440,
+    300
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "mlx_clip",
+     "link": 3
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prompt"
+     }
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 4
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 16
+    },
+    {
+     "name": "grounding_px",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "grounding_px"
+     }
+    },
+    {
+     "name": "system_prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "system_prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXKrea2EditGroundedEncode"
+   },
+   "widgets_values": [
+    "",
+    768,
+    ""
+   ]
+  },
+  {
+   "id": 6,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    500,
+    790
+   ],
+   "size": [
+    440,
+    160
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1152,
+    896,
+    1
+   ],
+   "title": "Output image size"
+  },
+  {
+   "id": 7,
+   "type": "SDMLX_KSampler",
+   "pos": [
+    1510,
+    80
+   ],
+   "size": [
+    460,
+    650
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 5
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "force_no_cfg",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "force_no_cfg"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    },
+    {
+     "name": "speed_patch",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "speed_patch"
+     }
+    },
+    {
+     "name": "patch_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "patch_strength"
+     }
+    },
+    {
+     "name": "spectrum_acceleration",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "spectrum_acceleration"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "preview"
+     }
+    },
+    {
+     "name": "speed_patch_input",
+     "type": "sdmlx_speed_patch",
+     "link": null
+    },
+    {
+     "name": "spectrum_acceleration_advanced",
+     "type": "sdmlx_spectrum_acceleration",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_KSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    false,
+    1,
+    "None",
+    1,
+    "off",
+    false
+   ]
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    2020,
+    80
+   ],
+   "size": [
+    460,
+    650
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "Krea2/identity_edit_v2"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "LoadImage",
+   "pos": [
+    30,
+    570
+   ],
+   "size": [
+    440,
+    450
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2,
+      4,
+      13
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "krea2_livingroom.png",
+    "image"
+   ],
+   "title": "Image 1 • Scene"
+  },
+  {
+   "id": 13,
+   "type": "SDMLXKrea2EditModelPatch",
+   "pos": [
+    990,
+    780
+   ],
+   "size": [
+    440,
+    460
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "sdmlx_model",
+     "link": 11
+    },
+    {
+     "name": "vae",
+     "type": "mlx_vae",
+     "link": 12
+    },
+    {
+     "name": "source_image",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "source_image_b",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "target_latent",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "source_latent",
+     "type": "LATENT",
+     "link": null
+    },
+    {
+     "name": "source_latent_b",
+     "type": "LATENT",
+     "link": null
+    },
+    {
+     "name": "ref_boost_a",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ref_boost_a"
+     }
+    },
+    {
+     "name": "ref_boost",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "ref_boost"
+     }
+    },
+    {
+     "name": "ref_boost_mask",
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "name": "fit_mode",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "fit_mode"
+     }
+    },
+    {
+     "name": "lora_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "lora_name"
+     }
+    },
+    {
+     "name": "boost_by_image",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "boost_by_image"
+     }
+    },
+    {
+     "name": "lora_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "lora_strength"
+     }
+    },
+    {
+     "name": "ref_position_a",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "ref_position_a"
+     }
+    },
+    {
+     "name": "ref_position",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "ref_position"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      5
+     ]
+    },
+    {
+     "name": "target_latent",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXKrea2EditModelPatch",
+    "sdmlx_identity_layout": 1
+   },
+   "widgets_values": [
+    1,
+    2.5,
+    "fit",
+    "Krea2/krea2_identity_edit_v2.safetensors",
+    true,
+    1.0,
+    "aligned (trained)",
+    "beside (right of target)"
+   ]
+  },
+  {
+   "id": 20,
+   "type": "Note",
+   "title": "Instructions",
+   "pos": [
+    1510,
+    820
+   ],
+   "size": [
+    950,
+    420
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Krea 2 Identity Edit V2 • Place a person in a scene\n\nPut krea2_identity_edit_v2.safetensors in the Krea2 LoRA folder (https://huggingface.co/conradlocke/krea2-identity-edit).\n\nImage 1 is the scene. Image 2 is the person. Describe their actions, clothing and framing in English.\n\nV2 adds img_1_position and img_2_position\n- aligned preserves the layout of the reference. Use it for the scene.\n- beside preserves identity while allowing pose and size to change. Use it for the person.\n- bag of features is experimental.\n\nTo use a person without a scene, remove Image 2 and load the person as Image 1. Set img_1_boost to 2 and img_1_position to beside or aligned.\nStart with img_2_boost between 2 and 3. Higher values increase resemblance.\nLoad only one V2 LoRA at a time. Personal use is free. Commercial use requires the author’s permission."
+   ]
+  },
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    30,
+    30
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt_name",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_assist",
+     "name": "memory_assist",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_assist"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MLX_MODEL",
+     "name": "MLX_MODEL",
+     "type": "MLX_MODEL",
+     "links": [
+      11
+     ]
+    },
+    {
+     "localized_name": "MLX_CLIP",
+     "name": "MLX_CLIP",
+     "type": "MLX_CLIP",
+     "links": [
+      1,
+      3
+     ]
+    },
+    {
+     "localized_name": "MLX_VAE",
+     "name": "MLX_VAE",
+     "type": "MLX_VAE",
+     "links": [
+      6,
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    }
+   },
+   "widgets_values": [
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors",
+    "auto",
+    "auto"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 11,
+   "type": "LoadImage",
+   "pos": [
+    30,
+    1080
+   ],
+   "size": [
+    440,
+    450
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "woman.png",
+    "image"
+   ],
+   "title": "Image 2 • Person"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   4,
+   0,
+   "mlx_clip"
+  ],
+  [
+   2,
+   10,
+   0,
+   4,
+   2,
+   "IMAGE"
+  ],
+  [
+   3,
+   1,
+   1,
+   5,
+   0,
+   "mlx_clip"
+  ],
+  [
+   4,
+   10,
+   0,
+   5,
+   2,
+   "IMAGE"
+  ],
+  [
+   5,
+   13,
+   0,
+   7,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   6,
+   1,
+   2,
+   7,
+   1,
+   "mlx_vae"
+  ],
+  [
+   7,
+   4,
+   0,
+   7,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   8,
+   5,
+   0,
+   7,
+   3,
+   "mlx_conditioning"
+  ],
+  [
+   9,
+   13,
+   1,
+   7,
+   4,
+   "LATENT"
+  ],
+  [
+   10,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   1,
+   0,
+   13,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   12,
+   1,
+   2,
+   13,
+   1,
+   "mlx_vae"
+  ],
+  [
+   13,
+   10,
+   0,
+   13,
+   2,
+   "IMAGE"
+  ],
+  [
+   14,
+   6,
+   0,
+   13,
+   4,
+   "LATENT"
+  ],
+  [
+   15,
+   11,
+   0,
+   4,
+   3,
+   "IMAGE"
+  ],
+  [
+   16,
+   11,
+   0,
+   5,
+   3,
+   "IMAGE"
+  ],
+  [
+   17,
+   11,
+   0,
+   13,
+   3,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

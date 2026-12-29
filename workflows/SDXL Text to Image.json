@@ -1,0 +1,619 @@
+{
+  "id": "01a60f13-5e6a-4b59-9ea2-29c2519d12d4",
+  "revision": 0,
+  "last_node_id": 9,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 3,
+      "type": "SDMLX_KSampler",
+      "pos": [
+        900,
+        40
+      ],
+      "size": [
+        329.619140625,
+        442
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "sdmlx_model",
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "link": 1
+        },
+        {
+          "localized_name": "mlx_vae",
+          "name": "mlx_vae",
+          "type": "mlx_vae",
+          "link": 2
+        },
+        {
+          "localized_name": "positive",
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "link": 3
+        },
+        {
+          "localized_name": "negative",
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "link": 4
+        },
+        {
+          "localized_name": "latent_image",
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 5
+        },
+        {
+          "localized_name": "speed_patch_input",
+          "name": "speed_patch_input",
+          "shape": 7,
+          "type": "sdmlx_speed_patch",
+          "link": null
+        },
+        {
+          "localized_name": "spectrum_acceleration_advanced",
+          "name": "spectrum_acceleration_advanced",
+          "shape": 7,
+          "type": "sdmlx_spectrum_acceleration",
+          "link": null
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "widget": {
+            "name": "seed"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "steps",
+          "name": "steps",
+          "type": "INT",
+          "widget": {
+            "name": "steps"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "cfg",
+          "name": "cfg",
+          "type": "FLOAT",
+          "widget": {
+            "name": "cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "sampler_name",
+          "name": "sampler_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "sampler_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "scheduler",
+          "name": "scheduler",
+          "type": "COMBO",
+          "widget": {
+            "name": "scheduler"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "force_no_cfg",
+          "name": "force_no_cfg",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "force_no_cfg"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "denoise",
+          "name": "denoise",
+          "type": "FLOAT",
+          "widget": {
+            "name": "denoise"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "speed_patch",
+          "name": "speed_patch",
+          "type": "COMBO",
+          "widget": {
+            "name": "speed_patch"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "patch_strength",
+          "name": "patch_strength",
+          "type": "FLOAT",
+          "widget": {
+            "name": "patch_strength"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "spectrum_acceleration",
+          "name": "spectrum_acceleration",
+          "type": "COMBO",
+          "widget": {
+            "name": "spectrum_acceleration"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "preview",
+          "name": "preview",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "localized_name": "latent",
+          "name": "latent",
+          "type": "mlx_latent",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_KSampler"
+      },
+      "widgets_values": [
+        42,
+        "randomize",
+        25,
+        6,
+        "euler",
+        "simple",
+        false,
+        1,
+        "None",
+        1,
+        "off",
+        true
+      ],
+      "widgets_values_named": {
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "steps": 25,
+        "cfg": 6,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "force_no_cfg": false,
+        "denoise": 1,
+        "speed_patch": "None",
+        "patch_strength": 1,
+        "spectrum_acceleration": "off",
+        "preview": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "SDMLX_CheckpointLoader",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        286.9732421875,
+        122
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "ckpt_name",
+          "name": "ckpt_name",
+          "type": "COMBO",
+          "widget": {
+            "name": "ckpt_name"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "memory_assist",
+          "name": "memory_assist",
+          "type": "COMBO",
+          "widget": {
+            "name": "memory_assist"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "source_contract",
+          "name": "source_contract",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "source_contract"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "sdmlx_model",
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "mlx_clip",
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "links": [
+            6,
+            7
+          ]
+        },
+        {
+          "localized_name": "mlx_vae",
+          "name": "mlx_vae",
+          "type": "mlx_vae",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "title": "Choose an SDXL Checkpoint",
+      "properties": {
+        "Node name for S&R": "SDMLX_CheckpointLoader"
+      },
+      "widgets_values": [
+        "",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "ckpt_name": "",
+        "memory_assist": "auto",
+        "source_contract": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [
+        460,
+        560
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "width",
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "height",
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "batch_size",
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "LATENT",
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1152,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 832,
+        "height": 1152,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 6,
+      "type": "SDMLX_CLIPTextEncode",
+      "pos": [
+        460,
+        40
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mlx_clip",
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "link": 6
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "mlx_conditioning",
+          "name": "mlx_conditioning",
+          "type": "mlx_conditioning",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CLIPTextEncode"
+      },
+      "widgets_values": [
+        "a red fox sitting in a snowy forest, photo, detailed fur"
+      ],
+      "widgets_values_named": {
+        "text": "a red fox sitting in a snowy forest, photo, detailed fur"
+      }
+    },
+    {
+      "id": 7,
+      "type": "SDMLX_CLIPTextEncode",
+      "pos": [
+        460,
+        330
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "mlx_clip",
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "link": 7
+        },
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "mlx_conditioning",
+          "name": "mlx_conditioning",
+          "type": "mlx_conditioning",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CLIPTextEncode"
+      },
+      "widgets_values": [
+        "blurry, low quality"
+      ],
+      "widgets_values_named": {
+        "text": "blurry, low quality"
+      }
+    },
+    {
+      "id": 9,
+      "type": "SDMLX_SaveImage",
+      "pos": [
+        1300,
+        40
+      ],
+      "size": [
+        500,
+        640
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 8
+        },
+        {
+          "name": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "name": "preview",
+          "localized_name": "preview",
+          "type": "COMBO",
+          "widget": {
+            "name": "preview"
+          },
+          "link": null
+        },
+        {
+          "name": "preview_method",
+          "localized_name": "preview_method",
+          "type": "COMBO",
+          "widget": {
+            "name": "preview_method"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SDMLX_SaveImage"
+      },
+      "widgets_values": [
+        "ComfyUI-S",
+        "full_image",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "ComfyUI-S",
+        "preview": "full_image",
+        "preview_method": "auto"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      4,
+      0,
+      3,
+      0,
+      "sdmlx_model"
+    ],
+    [
+      2,
+      4,
+      2,
+      3,
+      1,
+      "mlx_vae"
+    ],
+    [
+      3,
+      6,
+      0,
+      3,
+      2,
+      "mlx_conditioning"
+    ],
+    [
+      4,
+      7,
+      0,
+      3,
+      3,
+      "mlx_conditioning"
+    ],
+    [
+      5,
+      5,
+      0,
+      3,
+      4,
+      "LATENT"
+    ],
+    [
+      6,
+      4,
+      1,
+      6,
+      0,
+      "mlx_clip"
+    ],
+    [
+      7,
+      4,
+      1,
+      7,
+      0,
+      "mlx_clip"
+    ],
+    [
+      8,
+      3,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9,
+      "offset": [
+        416,
+        110
+      ]
+    },
+    "comfyui_s": {
+      "any": [
+        "sdxl_juggernaut",
+        "sdxl_realvis",
+        "sdxl_base"
+      ]
+    }
+  },
+  "version": 0.4
+}

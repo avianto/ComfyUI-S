@@ -1,0 +1,532 @@
+{
+ "id": "245c2156-6f8d-49cf-bd1c-5bdc3720f20a",
+ "revision": 0,
+ "last_node_id": 9,
+ "last_link_id": 12,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    430,
+    150
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "links": [
+      6,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader"
+   },
+   "widgets_values": [
+    "diffusion_models/moss_image_sft_bf16.safetensors",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    520,
+    60
+   ],
+   "size": [
+    430,
+    220
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "A tiny handmade paper diorama of a camping tent glowing amber under a starry indigo sky. A crescent moon hangs above layers of cut paper mountains, miniature pine trees and a winding turquoise river. Macro photograph, soft shadows, visible paper edges."
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    520,
+    330
+   ],
+   "size": [
+    430,
+    150
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 4,
+   "type": "EmptyLatentImage",
+   "pos": [
+    520,
+    540
+   ],
+   "size": [
+    315,
+    110
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "type": "SDMLX_KSampler",
+   "pos": [
+    1010,
+    60
+   ],
+   "size": [
+    390,
+    475
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 3
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 6
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 7
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 8
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_KSampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    8,
+    1.0,
+    "euler",
+    "moss",
+    false,
+    1.0,
+    "None",
+    1.0,
+    "off",
+    false
+   ]
+  },
+  {
+   "id": 6,
+   "type": "SDMLX_VAEDecode",
+   "pos": [
+    1450,
+    60
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_latent",
+     "type": "mlx_latent,LATENT",
+     "link": 10
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 7,
+   "type": "SDMLX_SaveImage",
+   "pos": [
+    1800,
+    60
+   ],
+   "size": [
+    500,
+    640
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "name": "filename_prefix",
+     "localized_name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "name": "preview",
+     "localized_name": "preview",
+     "type": "COMBO",
+     "widget": {
+      "name": "preview"
+     },
+     "link": null
+    },
+    {
+     "name": "preview_method",
+     "localized_name": "preview_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "preview_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SDMLX_SaveImage"
+   },
+   "widgets_values": [
+    "SDMLX_MOSS_DMD8_BF16",
+    "full_image",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "SDMLX_MOSS_DMD8_BF16",
+    "preview": "full_image",
+    "preview_method": "auto"
+   }
+  },
+  {
+   "id": 8,
+   "type": "SDMLX_LoraLoader",
+   "pos": [
+    40,
+    280
+   ],
+   "size": [
+    430,
+    160
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 1
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      3
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": [
+      4,
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_LoraLoader"
+   },
+   "widgets_values": [
+    "MOSS_Image_SFT_8_steps_dmd_Latest.safetensors",
+    1.0,
+    true
+   ]
+  },
+  {
+   "id": 9,
+   "type": "Note",
+   "pos": [
+    40,
+    510
+   ],
+   "size": [
+    430,
+    210
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "Use DMD Latest at strength 1.0, 8 steps, CFG 1, Euler and the MOSS scheduler. Use only one speed patch. Disable the LoRA for checkpoints already distilled by their author. ComfyUI-S skips DMD when the checkpoint records that merge.\n\nLoader Universal detects the text encoder and VAE automatically (text_encoders/qwen3.5_9b_int8_convrot.safetensors, vae/flux2-vae_small.safetensors).\nLicense: Apache 2.0"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   8,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   2,
+   1,
+   1,
+   8,
+   1,
+   "mlx_clip"
+  ],
+  [
+   3,
+   8,
+   0,
+   5,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   4,
+   8,
+   1,
+   2,
+   0,
+   "mlx_clip"
+  ],
+  [
+   5,
+   8,
+   1,
+   3,
+   0,
+   "mlx_clip"
+  ],
+  [
+   6,
+   1,
+   2,
+   5,
+   1,
+   "mlx_vae"
+  ],
+  [
+   7,
+   2,
+   0,
+   5,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   8,
+   3,
+   0,
+   5,
+   3,
+   "mlx_conditioning"
+  ],
+  [
+   9,
+   4,
+   0,
+   5,
+   4,
+   "LATENT"
+  ],
+  [
+   10,
+   5,
+   1,
+   6,
+   0,
+   "mlx_latent"
+  ],
+  [
+   11,
+   1,
+   2,
+   6,
+   1,
+   "mlx_vae"
+  ],
+  [
+   12,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.65,
+   "offset": [
+    40,
+    40
+   ]
+  },
+  "comfyui_s": {
+   "models": [
+    "moss_sft",
+    "moss_te",
+    "moss_vae",
+    "moss_dmd8"
+   ]
+  }
+ },
+ "version": 0.4
+}

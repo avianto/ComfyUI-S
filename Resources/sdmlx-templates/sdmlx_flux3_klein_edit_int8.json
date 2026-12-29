@@ -1,0 +1,893 @@
+{
+ "id": "cc144186-b5d1-4044-bdf7-dac448fd32da",
+ "revision": 0,
+ "last_node_id": 14,
+ "last_link_id": 16,
+ "nodes": [
+  {
+   "id": 4,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    525,
+    80
+   ],
+   "size": [
+    410,
+    180
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 1
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "Change only the yellow paint on the tram to deep cherry red. Keep the cream upper body, windows, blue tiled buildings, wet street, lighting and camera angle unchanged."
+   ],
+   "title": "Edit instruction"
+  },
+  {
+   "id": 5,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    525,
+    340
+   ],
+   "size": [
+    410,
+    115
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 2
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Negative (unused at CFG 1)"
+  },
+  {
+   "id": 6,
+   "type": "EmptyLatentImage",
+   "pos": [
+    1050,
+    760
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "link": 15,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "link": 16,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "batch_size"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    512,
+    512,
+    1
+   ]
+  },
+  {
+   "id": 7,
+   "type": "SDMLX_KSampler",
+   "pos": [
+    1470,
+    110
+   ],
+   "size": [
+    400,
+    450
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 3
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 4
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 13
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 6
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 7
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "steps"
+     }
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "cfg"
+     }
+    },
+    {
+     "name": "sampler_name",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "sampler_name"
+     }
+    },
+    {
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "name": "force_no_cfg",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "force_no_cfg"
+     }
+    },
+    {
+     "name": "denoise",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "denoise"
+     }
+    },
+    {
+     "name": "speed_patch",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "speed_patch"
+     }
+    },
+    {
+     "name": "patch_strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "patch_strength"
+     }
+    },
+    {
+     "name": "spectrum_acceleration",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "spectrum_acceleration"
+     }
+    },
+    {
+     "name": "preview",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "preview"
+     }
+    },
+    {
+     "name": "speed_patch_input",
+     "type": "sdmlx_speed_patch",
+     "link": null
+    },
+    {
+     "name": "spectrum_acceleration_advanced",
+     "type": "sdmlx_spectrum_acceleration",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_KSampler"
+   },
+   "widgets_values": [
+    7263,
+    "fixed",
+    16,
+    1.0,
+    "euler",
+    "simple",
+    false,
+    1.0,
+    "None",
+    1.0,
+    "off",
+    false
+   ]
+  },
+  {
+   "id": 8,
+   "type": "SDMLX_SaveImage",
+   "pos": [
+    1950,
+    110
+   ],
+   "size": [
+    500,
+    640
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "filename_prefix",
+     "localized_name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "name": "preview",
+     "localized_name": "preview",
+     "type": "COMBO",
+     "widget": {
+      "name": "preview"
+     },
+     "link": null
+    },
+    {
+     "name": "preview_method",
+     "localized_name": "preview_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "preview_method"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SDMLX_SaveImage"
+   },
+   "widgets_values": [
+    "Flux3/edit-int8",
+    "full_image",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "Flux3/edit-int8",
+    "preview": "full_image",
+    "preview_method": "auto"
+   }
+  },
+  {
+   "id": 9,
+   "type": "Note",
+   "pos": [
+    1470,
+    810
+   ],
+   "size": [
+    730,
+    185
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "FLUX 3 Klein Distilled · Image Edit\n\nLoad a photo and describe the change. Set megapixels to 0.25 for a quick test or 1 for more detail. The output follows the image proportions.\n\nKeep denoise at 1 and CFG at 1. The model reads the photo through Reference Latent. Chain more Reference Latent nodes for additional images."
+   ]
+  },
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt_name",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_assist",
+     "name": "memory_assist",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_assist"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MLX_MODEL",
+     "name": "MLX_MODEL",
+     "type": "MLX_MODEL",
+     "links": [
+      3
+     ]
+    },
+    {
+     "localized_name": "MLX_CLIP",
+     "name": "MLX_CLIP",
+     "type": "MLX_CLIP",
+     "links": [
+      1,
+      2
+     ]
+    },
+    {
+     "localized_name": "MLX_VAE",
+     "name": "MLX_VAE",
+     "type": "MLX_VAE",
+     "links": [
+      4,
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    }
+   },
+   "widgets_values": [
+    "diffusion_models/flux3-image-klein-int8-convrot.safetensors",
+    "auto",
+    "auto"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 10,
+   "type": "SDMLX_LoadImageScale",
+   "size": [
+    400,
+    458
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SDMLX_LoadImageScale"
+   },
+   "widgets_values": [
+    "lisbon-tram.jpg",
+    1,
+    true,
+    "image"
+   ],
+   "inputs": [
+    {
+     "name": "image",
+     "localized_name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "name": "scale_to_mp",
+     "localized_name": "scale_to_mp",
+     "type": "FLOAT",
+     "widget": {
+      "name": "scale_to_mp"
+     },
+     "link": null
+    },
+    {
+     "name": "original_size",
+     "localized_name": "original_size",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "original_size"
+     },
+     "link": null
+    },
+    {
+     "name": "upload",
+     "localized_name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      9
+     ],
+     "localized_name": "image"
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [],
+     "localized_name": "mask"
+    }
+   ],
+   "title": "Reference photo",
+   "pos": [
+    40,
+    355
+   ],
+   "widgets_values_named": {
+    "image": "lisbon-tram.jpg",
+    "scale_to_mp": 1,
+    "original_size": true,
+    "upload": "image"
+   }
+  },
+  {
+   "id": 11,
+   "type": "ImageScaleToTotalPixels",
+   "size": [
+    315,
+    125
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "ImageScaleToTotalPixels"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.25,
+    16
+   ],
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      10,
+      14
+     ]
+    }
+   ],
+   "title": "Edit resolution",
+   "pos": [
+    525,
+    550
+   ]
+  },
+  {
+   "id": 12,
+   "type": "SDMLX_VAEEncode",
+   "size": [
+    240,
+    85
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SDMLX_VAEEncode"
+   },
+   "widgets_values": [],
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "latent",
+     "type": "LATENT,mlx_latent",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "pos": [
+    930,
+    550
+   ]
+  },
+  {
+   "id": 13,
+   "type": "SDMLXFlux2ReferenceLatent",
+   "size": [
+    345,
+    85
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SDMLXFlux2ReferenceLatent"
+   },
+   "widgets_values": [],
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "mlx_conditioning",
+     "link": 5
+    },
+    {
+     "name": "latent",
+     "type": "LATENT,mlx_latent",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "pos": [
+    1030,
+    165
+   ]
+  },
+  {
+   "id": 14,
+   "type": "GetImageSize",
+   "size": [
+    225,
+    90
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "GetImageSize"
+   },
+   "widgets_values": [],
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "links": []
+    }
+   ],
+   "pos": [
+    525,
+    760
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   4,
+   0,
+   "mlx_clip"
+  ],
+  [
+   2,
+   1,
+   1,
+   5,
+   0,
+   "mlx_clip"
+  ],
+  [
+   3,
+   1,
+   0,
+   7,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   4,
+   1,
+   2,
+   7,
+   1,
+   "mlx_vae"
+  ],
+  [
+   5,
+   4,
+   0,
+   13,
+   0,
+   "mlx_conditioning"
+  ],
+  [
+   6,
+   5,
+   0,
+   7,
+   3,
+   "mlx_conditioning"
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   4,
+   "LATENT"
+  ],
+  [
+   8,
+   7,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   10,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ],
+  [
+   10,
+   11,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   1,
+   2,
+   12,
+   1,
+   "mlx_vae"
+  ],
+  [
+   12,
+   12,
+   0,
+   13,
+   1,
+   "LATENT,mlx_latent"
+  ],
+  [
+   13,
+   13,
+   0,
+   7,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   14,
+   11,
+   0,
+   14,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   14,
+   0,
+   6,
+   0,
+   "INT"
+  ],
+  [
+   16,
+   14,
+   1,
+   6,
+   1,
+   "INT"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.62,
+   "offset": [
+    50,
+    50
+   ]
+  },
+  "comfyui_s": {
+   "models": [
+    "flux3_distilled_int8",
+    "qwen3vl_4b",
+    "flux2_vae"
+   ]
+  }
+ },
+ "version": 0.4
+}

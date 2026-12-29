@@ -1,0 +1,1498 @@
+{
+ "category": "SDMLX Suite",
+ "icons": {
+  "SDXL": "icon-[lucide--image]",
+  "FLUX.2 Klein": "icon-[lucide--wand-sparkles]",
+  "MOSS": "icon-[lucide--leaf]",
+  "Qwen Image 2.1": "icon-[lucide--image-plus]",
+  "Z-Image": "icon-[lucide--zap]",
+  "LTX-2.3": "icon-[lucide--film]",
+  "Krea 2": "icon-[lucide--sparkles]",
+  "Ideogram 4.6": "icon-[lucide--type]",
+  "MiniMax H3 Image": "icon-[lucide--gallery-horizontal-end]",
+  "FLUX 3 Klein": "icon-[lucide--wand-sparkles]"
+ },
+ "templates": [
+  {
+   "file": "sdmlx_txt2img.json",
+   "group": "SDXL",
+   "title": "SDXL: Text to Image",
+   "description": "Create a screen-printed Lisbon travel poster with SDXL.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "sdmlx_txt2img-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "Travel poster illustration of a yellow tram climbing a steep street in Lisbon, blue tiled facades, deep blue river in the distance, orange rooftops, bold screen printed shapes, warm late afternoon shadows, graphic composition, no lettering"
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_txt2img_dmd.json",
+   "group": "SDXL",
+   "title": "SDXL: Text to Image (DMD2)",
+   "description": "Photograph a red panda in a forest using DMD2 in four steps.",
+   "tags": [
+    "Text to Image",
+    "Speed"
+   ],
+   "preview": "sdmlx_txt2img_dmd-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_dmd2"
+    ]
+   },
+   "replace": {
+    "euler": "lcm",
+    "simple": "sgm_uniform"
+   },
+   "set": {
+    "SDMLX_KSampler": [
+     2,
+     4
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "A red panda resting its chin on a mossy tree branch, bright curious eyes, orange fur, delicate ferns, dappled forest sunlight, wildlife photograph, shallow depth of field"
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_txt2img_lightning.json",
+   "group": "SDXL",
+   "title": "SDXL: Text to Image (Lightning)",
+   "description": "Generate a stormy coast and a lighthouse using SDXL Lightning.",
+   "tags": [
+    "Text to Image",
+    "Speed"
+   ],
+   "preview": "sdmlx_txt2img_lightning-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_lightning8"
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "A single white lighthouse with a red lantern room on a dark basalt cliff above the Atlantic, a huge turquoise wave breaking below, golden sunlight pouring through storm clouds, cinematic coastal photography"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_sdxl_faceid.json",
+   "group": "SDXL",
+   "title": "SDXL: FaceID Plus V2",
+   "description": "Create a coastal portrait with a face reference. FaceID and InsightFace weights are for non-commercial research only.",
+   "tags": [
+    "FaceID",
+    "IP-Adapter",
+    "Portrait"
+   ],
+   "preview": "sdmlx_sdxl_faceid-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "sdxl_faceid_plusv2",
+     "sdxl_vision_h",
+     "insightface_buffalo_l"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_sdxl_controlnet.json",
+   "group": "SDXL",
+   "title": "SDXL: ControlNet Canny",
+   "description": "Turn a lighthouse photo into a woodblock print. Canny extracts the edges for ControlNet Union ProMax.",
+   "tags": [
+    "ControlNet",
+    "Canny"
+   ],
+   "preview": "sdmlx_sdxl_controlnet-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "sdxl_union_promax"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_hires_fix.json",
+   "group": "SDXL",
+   "title": "SDXL: Hires Fix",
+   "description": "Upscale and sharpen with SDXL using img2img and denoise 0.35.",
+   "tags": [
+    "Upscale"
+   ],
+   "preview": "sdmlx_hires_fix-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ]
+   },
+   "nodes": {
+    "3": [
+     15,
+     "off"
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_hires_fix_dmd.json",
+   "group": "SDXL",
+   "title": "SDXL: Hires Fix (DMD2)",
+   "description": "Upscale in a few steps with DMD2.",
+   "tags": [
+    "Upscale",
+    "Speed"
+   ],
+   "preview": "sdmlx_hires_fix_dmd-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_dmd2"
+    ]
+   },
+   "replace": {
+    "euler": "lcm",
+    "simple": "sgm_uniform"
+   },
+   "set": {
+    "SDMLX_HiresFix": [
+     8,
+     4
+    ]
+   },
+   "nodes": {
+    "7": [
+     0,
+     "red-panda.jpg"
+    ],
+    "6": [
+     0,
+     "A red panda resting its chin on a mossy tree branch, bright curious eyes, orange fur, delicate ferns, dappled forest sunlight, wildlife photograph, shallow depth of field"
+    ],
+    "3": [
+     15,
+     "off"
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_hires_fix_lightning.json",
+   "group": "SDXL",
+   "title": "SDXL: Hires Fix (Lightning)",
+   "description": "Upscale with SDXL Lightning.",
+   "tags": [
+    "Upscale",
+    "Speed"
+   ],
+   "preview": "sdmlx_hires_fix_lightning-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_lightning8"
+    ]
+   },
+   "nodes": {
+    "7": [
+     0,
+     "lighthouse.jpg"
+    ],
+    "6": [
+     0,
+     "A single white lighthouse with a red lantern room on a dark basalt cliff above the Atlantic, a huge turquoise wave breaking below, golden sunlight pouring through storm clouds, cinematic coastal photography"
+    ],
+    "3": [
+     15,
+     "off"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_inpaint.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint",
+   "description": "Paint around the cat’s neck in the Mask Editor and add a knitted scarf with SDXL.",
+   "tags": [
+    "Inpaint"
+   ],
+   "preview": "sdmlx_inpaint-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ]
+   },
+   "nodes": {
+    "11": [
+     0,
+     "A fluffy ginger tabby cat wearing a bright red knitted wool scarf wrapped around its neck, cozy ribbed knit, soft golden sunlight, realistic pet portrait"
+    ],
+    "14": [
+     7,
+     0.76
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_inpaint_dmd.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint (DMD2)",
+   "description": "Inpaint with DMD2 acceleration. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+   "tags": [
+    "Inpaint",
+    "Speed"
+   ],
+   "preview": "sdmlx_inpaint_dmd-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_dmd2"
+    ]
+   },
+   "replace": {
+    "euler": "lcm",
+    "simple": "sgm_uniform"
+   },
+   "set": {
+    "SDMLX_KSampler": [
+     2,
+     4
+    ]
+   },
+   "nodes": {
+    "11": [
+     0,
+     "A fluffy ginger tabby cat wearing a bright red knitted wool scarf wrapped around its neck, cozy ribbed knit, soft golden sunlight, realistic pet portrait"
+    ],
+    "14": [
+     7,
+     0.76
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_inpaint_lightning.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint (Lightning)",
+   "description": "Inpaint with SDXL Lightning. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+   "tags": [
+    "Inpaint",
+    "Speed"
+   ],
+   "preview": "sdmlx_inpaint_lightning-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_lightning8"
+    ]
+   },
+   "nodes": {
+    "11": [
+     0,
+     "A fluffy ginger tabby cat wearing a bright red knitted wool scarf wrapped around its neck, cozy ribbed knit, soft golden sunlight, realistic pet portrait"
+    ],
+    "14": [
+     7,
+     0.76
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_inpaint_detailer.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint Detailer",
+   "description": "Crop the masked area, redraw at higher resolution and blend it back in. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+   "tags": [
+    "Inpaint",
+    "Detailer"
+   ],
+   "preview": "sdmlx_inpaint_detailer-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "a red knitted scarf, detailed wool texture"
+    ],
+    "7": [
+     0,
+     "face, eyes, mouth, people, blurry, bad, worst quality"
+    ],
+    "9": [
+     [
+      8,
+      0.76
+     ],
+     [
+      5,
+      36
+     ]
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_inpaint_detailer_dmd.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint Detailer (DMD2)",
+   "description": "Run Inpaint Detailer with DMD2 acceleration. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+   "tags": [
+    "Inpaint",
+    "Detailer",
+    "Speed"
+   ],
+   "preview": "sdmlx_inpaint_detailer_dmd-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_dmd2"
+    ]
+   },
+   "replace": {
+    "euler": "lcm",
+    "simple": "sgm_uniform"
+   },
+   "set": {
+    "SDMLX_InpaintDetailer": [
+     11,
+     4
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "A bright red knitted wool scarf wrapped around the neck, cozy ribbed knit, soft golden sunlight, detailed fabric texture"
+    ],
+    "9": [
+     [
+      8,
+      0.76
+     ],
+     [
+      5,
+      36
+     ]
+    ]
+   }
+  },
+  {
+   "file": "speed_workflows/sdmlx_inpaint_detailer_lightning.json",
+   "group": "SDXL",
+   "title": "SDXL: Inpaint Detailer (Lightning)",
+   "description": "Run Inpaint Detailer with SDXL Lightning. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+   "tags": [
+    "Inpaint",
+    "Detailer",
+    "Speed"
+   ],
+   "preview": "sdmlx_inpaint_detailer_lightning-1.jpg",
+   "needs": {
+    "any": [
+     "sdxl_juggernaut",
+     "sdxl_realvis",
+     "sdxl_base"
+    ],
+    "models": [
+     "patch_lightning8"
+    ]
+   },
+   "nodes": {
+    "5": [
+     0,
+     "a red knitted scarf, detailed wool texture"
+    ],
+    "7": [
+     0,
+     "face, eyes, mouth, people, blurry, bad, worst quality"
+    ],
+    "9": [
+     [
+      8,
+      0.76
+     ],
+     [
+      5,
+      36
+     ]
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_flux3_klein_distilled.json",
+   "group": "FLUX 3 Klein",
+   "title": "FLUX 3 Klein Distilled BF16 · Text to Image",
+   "description": "Generate a red fox in morning mist with FLUX 3 Image Klein Distilled and the Universal Loader.",
+   "tags": [
+    "Text to Image"
+   ],
+   "models": [
+    "FLUX 3 Klein"
+   ],
+   "preview": "sdmlx_flux3_klein_distilled-1.jpg",
+   "needs": {
+    "models": [
+     "flux3_distilled_bf16",
+     "qwen3vl_4b",
+     "flux2_vae"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_flux3_klein_distilled_int8.json",
+   "group": "FLUX 3 Klein",
+   "title": "FLUX 3 Klein Distilled INT8 · Text to Image",
+   "description": "Generate a yellow tram on a rainy evening in Lisbon with the INT8 ConvRot checkpoint.",
+   "tags": [
+    "Text to Image"
+   ],
+   "models": [
+    "FLUX 3 Klein"
+   ],
+   "preview": "sdmlx_flux3_klein_distilled_int8-1.jpg",
+   "needs": {
+    "models": [
+     "flux3_distilled_int8",
+     "qwen3vl_4b",
+     "flux2_vae"
+    ]
+   },
+   "source": "sdmlx_flux3_klein_distilled.json",
+   "workflow_id": "cc41e1ff-e832-4101-8017-5e8ca76d8336",
+   "nodes": {
+    "1": [
+     0,
+     "diffusion_models/flux3-image-klein-int8-convrot.safetensors"
+    ],
+    "4": [
+     0,
+     "An old yellow tram crossing a rain-soaked street in Lisbon, blue tiled facades, reflections in the road. Warm evening light, 35mm street photography."
+    ],
+    "6": [
+     [
+      0,
+      512
+     ],
+     [
+      1,
+      512
+     ]
+    ],
+    "7": [
+     0,
+     7263
+    ],
+    "8": [
+     0,
+     "Flux3/klein-int8"
+    ]
+   },
+   "note": "FLUX 3 Image Klein Distilled INT8 ConvRot\n\nUse Euler and Simple with 16 steps, CFG 1 and denoise 1. The negative prompt is unused at CFG 1.\n\nSign in to Hugging Face to request access and place flux3-image-klein-int8-convrot.safetensors in diffusion_models.\n\nThe Universal Loader finds the Qwen3-VL 4B text encoder and the full FLUX.2 VAE."
+  },
+  {
+   "file": "sdmlx_flux3_klein_edit.json",
+   "group": "FLUX 3 Klein",
+   "title": "FLUX 3 Klein Distilled BF16 · Image Edit",
+   "description": "Repaint a Lisbon tram with a text instruction or load your own photo. Output dimensions follow the reference.",
+   "tags": [
+    "Image Edit"
+   ],
+   "models": [
+    "FLUX 3 Klein"
+   ],
+   "preview": "sdmlx_flux3_klein_edit-1.jpg",
+   "needs": {
+    "models": [
+     "flux3_distilled_bf16",
+     "qwen3vl_4b",
+     "flux2_vae"
+    ]
+   }
+  },
+  {
+   "file": "sdmlx_flux3_klein_edit_int8.json",
+   "group": "FLUX 3 Klein",
+   "title": "FLUX 3 Klein Distilled INT8 · Image Edit",
+   "description": "Repaint a Lisbon tram with a text instruction or load your own photo. Output dimensions follow the reference.",
+   "tags": [
+    "Image Edit"
+   ],
+   "models": [
+    "FLUX 3 Klein"
+   ],
+   "preview": "sdmlx_flux3_klein_edit_int8-1.jpg",
+   "needs": {
+    "models": [
+     "flux3_distilled_int8",
+     "qwen3vl_4b",
+     "flux2_vae"
+    ]
+   },
+   "source": "sdmlx_flux3_klein_edit.json",
+   "workflow_id": "cc144186-b5d1-4044-bdf7-dac448fd32da",
+   "nodes": {
+    "1": [
+     0,
+     "diffusion_models/flux3-image-klein-int8-convrot.safetensors"
+    ],
+    "8": [
+     0,
+     "Flux3/edit-int8"
+    ]
+   }
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein_4b_txt2img.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 4B: Text to Image",
+   "description": "Generate images from text with FLUX.2 [klein] 4B.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "sdmlx_flux.2-klein_4b_txt2img-1.jpg",
+   "needs": {
+    "models": [
+     "klein4b",
+     "qwen3_4b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 4B: Text to Image\n\nDescribe the image in full sentences.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-4b.safetensors (7.8 GB)\n  text_encoders/qwen_3_4b.safetensors (8 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: Apache 2.0",
+   "nodes": {
+    "57": [
+     0,
+     "A kingfisher perched on a thin reed in the morning mist, brilliant turquoise and orange feathers, tiny drops of water on the reed, soft golden reflection on the river, vertical wildlife portrait, fine feather detail, long lens photography."
+    ]
+   }
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein-9b_txt2img.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 9B: Text to Image",
+   "description": "Generate images from text with FLUX.2 [klein] 9B.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "sdmlx_flux.2-klein-9b_txt2img-1.jpg",
+   "needs": {
+    "models": [
+     "klein9b",
+     "qwen3_8b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 9B: Text to Image\n\nDescribe the image in full sentences.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-9b-fp8.safetensors (9.4 GB, Hugging Face sign-in required)\n  text_encoders/qwen_3_8b_fp8mixed.safetensors (8.7 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: FLUX Non-Commercial"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein_4b_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 4B: Image Edit",
+   "description": "Edit an image using text instructions with the 4B model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein_4b_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein4b",
+     "qwen3_4b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 4B: Image Edit\n\n1. Choose an image in Load Image.  2. Describe the changes.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-4b.safetensors (7.8 GB)\n  text_encoders/qwen_3_4b.safetensors (8 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: Apache 2.0"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein-9b_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 9B: Image Edit",
+   "description": "Edit an image using text instructions with the 9B model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein-9b_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein9b",
+     "qwen3_8b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 9B: Image Edit\n\n1. Choose an image in Load Image.  2. Describe the changes.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-9b-fp8.safetensors (9.4 GB, Hugging Face sign-in required)\n  text_encoders/qwen_3_8b_fp8mixed.safetensors (8.7 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: FLUX Non-Commercial"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein-9b-kv_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 9B KV: Image Edit",
+   "description": "Edit an image with the fast 9B KV model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein-9b-kv_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein9b_kv",
+     "qwen3_8b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 9B KV: Image Edit\n\n1. Choose an image in Load Image.  2. Describe the changes.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-9b-kv-fp8.safetensors (9.8 GB)\n  text_encoders/qwen_3_8b_fp8mixed.safetensors (8.7 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: FLUX Non-Commercial"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein_4b_multi_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 4B: Combine Images",
+   "description": "Combine two references into a new image with the 4B model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein_4b_multi_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein4b",
+     "qwen3_4b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 4B: Combine Images\n\n1. Select the images in the Load Image nodes.  2. Describe how to combine them using image 1, image 2, etc.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-4b.safetensors (7.8 GB)\n  text_encoders/qwen_3_4b.safetensors (8 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: Apache 2.0"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein-9b_multi_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 9B: Combine Images",
+   "description": "Combine two references into a new image with the 9B model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein-9b_multi_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein9b",
+     "qwen3_8b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 9B: Combine Images\n\n1. Select the images in the Load Image nodes.  2. Describe how to combine them using image 1, image 2, etc.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-9b-fp8.safetensors (9.4 GB, Hugging Face sign-in required)\n  text_encoders/qwen_3_8b_fp8mixed.safetensors (8.7 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: FLUX Non-Commercial"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein-9b-kv_multi_image_edit.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein 9B KV: Combine Images",
+   "description": "Combine multiple reference images with the 9B KV model.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein-9b-kv_multi_image_edit-1.jpg",
+   "needs": {
+    "models": [
+     "klein9b_kv",
+     "qwen3_8b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein 9B KV: Combine Images\n\n1. Select the images in the Load Image nodes.  2. Describe how to combine them using image 1, image 2, etc.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-9b-kv-fp8.safetensors (9.8 GB)\n  text_encoders/qwen_3_8b_fp8mixed.safetensors (8.7 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: FLUX Non-Commercial"
+  },
+  {
+   "file": "qwen_flux/sdmlx_flux.2-klein_image_edit_enhanced.json",
+   "group": "FLUX.2 Klein",
+   "title": "FLUX.2 Klein: Image Edit (Advanced)",
+   "description": "Edit an image with advanced SDMLX Suite controls.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_flux.2-klein_image_edit_enhanced-1.jpg",
+   "needs": {
+    "models": [
+     "klein4b",
+     "qwen3_4b",
+     "flux2_small_vae"
+    ]
+   },
+   "replace": {
+    "sdmlx/flux/flux-klein-4b/flux-2-klein-4b.sdmlx": "diffusion_models/flux-2-klein-4b.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b.sdmlx": "diffusion_models/flux-2-klein-9b-fp8.safetensors",
+    "sdmlx/flux/flux-klein-9b/flux-2-klein-9b-kv-fp8.sdmlx": "diffusion_models/flux-2-klein-9b-kv-fp8.safetensors"
+   },
+   "note": "FLUX.2 Klein: Image Edit (Advanced)\n\n1. Choose an image in Load Image.  2. Describe the changes.  3. Click Run.\n\nThe model is designed for 4 steps and CFG 1.\n\nFiles in the models folder\n  diffusion_models/flux-2-klein-4b.safetensors (7.8 GB)\n  text_encoders/qwen_3_4b.safetensors (8 GB)\n  vae/full_encoder_small_decoder.safetensors\nLicense: Apache 2.0"
+  },
+  {
+   "file": "moss_image/SDMLX_MOSS_SFT_BF16.json",
+   "group": "MOSS",
+   "title": "MOSS Image: Text to Image (SFT)",
+   "description": "Generate with MOSS Image SFT using 50 steps and CFG 3.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "SDMLX_MOSS_SFT_BF16-1.jpg",
+   "needs": {
+    "models": [
+     "moss_sft",
+     "moss_te",
+     "moss_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/mossImage_sft_bf16.safetensors": "diffusion_models/moss_image_sft_bf16.safetensors",
+    "sdmlx/MOSS-Image/mossImage_sft_bf16.sdmlx": "diffusion_models/moss_image_sft_bf16.safetensors"
+   },
+   "note": "MOSS Image SFT uses 50 steps, CFG 3, euler and the moss scheduler. For faster results, use the Fast (DMD 8 Steps) template.\n\nLoader Universal detects the text encoder and VAE automatically (text_encoders/qwen3.5_9b_int8_convrot.safetensors, vae/flux2-vae_small.safetensors).\nLicense: Apache 2.0"
+  },
+  {
+   "file": "moss_image/SDMLX_MOSS_DMD8_BF16.json",
+   "group": "MOSS",
+   "title": "MOSS Image: Fast (DMD 8 Steps)",
+   "description": "Generate with MOSS Image and DMD Latest using 8 steps and CFG 1.",
+   "tags": [
+    "Text to Image",
+    "Speed"
+   ],
+   "preview": "SDMLX_MOSS_DMD8_BF16-1.jpg",
+   "needs": {
+    "models": [
+     "moss_sft",
+     "moss_te",
+     "moss_vae",
+     "moss_dmd8"
+    ]
+   },
+   "replace": {
+    "diffusion_models/mossImage_sft_bf16.safetensors": "diffusion_models/moss_image_sft_bf16.safetensors",
+    "sdmlx/MOSS-Image/mossImage_sft_bf16.sdmlx": "diffusion_models/moss_image_sft_bf16.safetensors"
+   },
+   "note": "Use DMD Latest at strength 1.0, 8 steps, CFG 1, Euler and the MOSS scheduler. Use only one speed patch. Disable the LoRA for checkpoints already distilled by their author. ComfyUI-S skips DMD when the checkpoint records that merge.\n\nLoader Universal detects the text encoder and VAE automatically (text_encoders/qwen3.5_9b_int8_convrot.safetensors, vae/flux2-vae_small.safetensors).\nLicense: Apache 2.0",
+   "nodes": {
+    "2": [
+     0,
+     "A tiny handmade paper diorama of a camping tent glowing amber under a starry indigo sky. A crescent moon hangs above layers of cut paper mountains, miniature pine trees and a winding turquoise river. Macro photograph, soft shadows, visible paper edges."
+    ]
+   }
+  },
+  {
+   "file": "SDMLX_MOSS_Inpaint_Detailer.json",
+   "group": "MOSS",
+   "title": "MOSS Image: Inpaint Detailer",
+   "description": "Paint a mask in the Mask Editor and redraw the area with MOSS using 25 steps and CFG 2.5.",
+   "tags": [
+    "Inpaint",
+    "Detailer"
+   ],
+   "preview": "SDMLX_MOSS_Inpaint_Detailer-1.jpg",
+   "needs": {
+    "models": [
+     "moss_sft",
+     "moss_te",
+     "moss_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/mossImage_sft_bf16.safetensors": "diffusion_models/moss_image_sft_bf16.safetensors",
+    "sdmlx/MOSS-Image/mossImage_sft_bf16.sdmlx": "diffusion_models/moss_image_sft_bf16.safetensors"
+   }
+  },
+  {
+   "file": "SDMLX_MOSS_Inpaint_CropStitch.json",
+   "group": "MOSS",
+   "title": "MOSS Image: Inpaint Crop & Stitch",
+   "description": "Redraw a masked crop with surrounding context in MOSS, then blend it into the original. Use 25 steps and CFG 2.5.",
+   "tags": [
+    "Inpaint"
+   ],
+   "preview": "SDMLX_MOSS_Inpaint_CropStitch-1.png",
+   "needs": {
+    "models": [
+     "moss_sft",
+     "moss_te",
+     "moss_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/mossImage_sft_bf16.safetensors": "diffusion_models/moss_image_sft_bf16.safetensors",
+    "sdmlx/MOSS-Image/mossImage_sft_bf16.sdmlx": "diffusion_models/moss_image_sft_bf16.safetensors"
+   }
+  },
+  {
+   "file": "sdmlx_qwen21_t2i.json",
+   "group": "Qwen Image 2.1",
+   "title": "Qwen Image 2.1: Text to Image",
+   "description": "Generate with Qwen Image 2.1 and optional prompt enhancement.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "sdmlx_qwen21_t2i-1.jpg",
+   "needs": {
+    "models": [
+     "qwen21",
+     "qwen3vl_8b",
+     "qwen21_vae"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "diffusion_models/qwen_image_2.1_bf16.safetensors"
+    ]
+   },
+   "replace": {
+    "Qwen Image 2.1 / Qwen3-VL 8B (auto-download)": "qwen3vl_8b_bf16.safetensors",
+    "Qwen Image 2.1 / Prompt Enhancer T2I (auto-download)": ""
+   },
+   "note": "Qwen Image 2.1: Text to Image\n\nUse 25 steps, CFG 1 and euler/simple. CFG 1 ignores the negative prompt.\n\nPrompt enhancement is off, so the model uses your original prompt. To enable it, place a Qwen 3.5 language model folder in text_encoders and select it in the second CLIP Loader.\n\nFiles in the models folder\n  diffusion_models/qwen_image_2.1_bf16.safetensors (14 GB)\n  text_encoders/qwen3vl_8b_bf16.safetensors (17.5 GB)\n  vae/qwen_image_2.1_vae_bf16.safetensors",
+   "nodes": {
+    "3": [
+     0,
+     "A still photograph of a narrow street in Kyoto at blue hour after rain. A single vermilion parasol leans against a wooden doorway. Warm paper lanterns reflect on wet stone paving. Deep blue shadows, intimate street-level framing, no people."
+    ]
+   }
+  },
+  {
+   "file": "example_workflows/Z_Image_Turbo_Standard.json",
+   "group": "Z-Image",
+   "title": "Z-Image Turbo: Text to Image",
+   "description": "Generate images quickly from text with Z-Image Turbo.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "Z_Image_Turbo_Standard-1.jpg",
+   "needs": {
+    "models": [
+     "zimage_turbo",
+     "qwen3_4b",
+     "flux_vae"
+    ]
+   },
+   "note": "Z-Image Turbo uses 8 steps, CFG 1 and res_multistep/simple.\n\nLoader Universal detects the text encoder and VAE automatically (text_encoders/qwen_3_4b.safetensors, vae/ae.safetensors). Add your own LoRAs in SDMLX LoRA Loader.\nLicense: Apache 2.0",
+   "nodes": {
+    "2": [
+     0,
+     "A vintage cinema on a quiet street at night, its marquee reads \"MIDNIGHT\" in bold red letters. Warm white bulbs trace the curved facade, neon reflections on wet pavement, cinematic 35mm film, rich midnight blues, symmetrical architecture."
+    ]
+   }
+  },
+  {
+   "file": "krea2/sdmlx_krea2_turbo.json",
+   "group": "Krea 2",
+   "title": "Krea 2 Turbo: Text to Image",
+   "description": "Use Krea 2 Turbo (8-bit MLX) with the Qwen3-VL text encoder and 8 steps.",
+   "tags": [
+    "Text to Image",
+    "Speed"
+   ],
+   "preview": "sdmlx_krea2_turbo-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   },
+   "note": "Krea 2 Turbo: Text to Image\n\nUse 8 steps, CFG 1 and euler/simple. To add your own LoRAs, connect SDMLX LoRA Loader between the loader and the sampler.\n\nLoader Universal detects the text encoder and VAE automatically (text_encoders/qwen3vl_4b_fp8_scaled.safetensors, vae/qwen_image_vae.safetensors).",
+   "nodes": {
+    "4": [
+     0,
+     "A tiny bright green tree frog clinging to the curled tip of a lush banana leaf, side profile, one perfect dewdrop hanging from the tip, vivid emerald and yellow, dark teal rainforest bokeh, crisp macro wildlife photograph."
+    ]
+   }
+  },
+  {
+   "file": "krea2/sdmlx_krea2_identity_edit.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Edit a Portrait (Identity Edit V2)",
+   "description": "Use a single reference photo to create a new portrait with Krea 2 Turbo and Identity Edit V2. Keep the framing or change the pose.",
+   "tags": [
+    "Image Edit",
+    "Portrait"
+   ],
+   "preview": "sdmlx_krea2_identity_edit-1.jpg",
+   "input_alias": {
+    "reference.png": "woman.png"
+   },
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae",
+     "krea2_identity_v2"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "krea2/sdmlx_krea2_general_edit_v2.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Image Edit (General Edit V2)",
+   "description": "Change colors, lighting, backgrounds, objects, text, clothing or style with krea2_general_edit_v2, 8 steps and CFG 1.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_krea2_general_edit_v2-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae",
+     "krea2_general_v2"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "krea2/sdmlx_krea2_identity_edit_v2.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Place a Person in a Scene (Identity Edit V2)",
+   "description": "Place the person from Image 2 in the scene from Image 1 while preserving their face. Use krea2_identity_edit_v2, 8 steps and CFG 1.",
+   "tags": [
+    "Image Edit"
+   ],
+   "preview": "sdmlx_krea2_identity_edit_v2-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae",
+     "krea2_identity_v2"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "SDMLX_Krea2_Inpaint_Detailer.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Inpaint Detailer",
+   "description": "Redraw a masked crop at higher resolution with Krea 2 Turbo, then blend it back in. Use 8 steps and CFG 1.",
+   "tags": [
+    "Inpaint",
+    "Detailer"
+   ],
+   "preview": "SDMLX_Krea2_Inpaint_Detailer-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "SDMLX_Krea2_Inpaint_CropStitch.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Inpaint Crop & Stitch",
+   "description": "Redraw a masked crop with surrounding context in Krea 2 Turbo, then blend it into the original. Use 8 steps and CFG 1.",
+   "tags": [
+    "Inpaint"
+   ],
+   "preview": "SDMLX_Krea2_Inpaint_CropStitch-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "SDMLX_Krea2_AnyPaint.json",
+   "group": "Krea 2",
+   "title": "Krea 2: AnyPaint (Inpaint/Outpaint, Experimental)",
+   "description": "Repaint a mask or extend an image with the community krea2_anypaint LoRA, 8 steps and CFG 1.",
+   "tags": [
+    "Inpaint",
+    "Outpaint",
+    "Experimental"
+   ],
+   "preview": "SDMLX_Krea2_AnyPaint-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae",
+     "krea2_anypaint"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "SDMLX_Krea2_Inpaint_Edit.json",
+   "group": "Krea 2",
+   "title": "Krea 2: Inpaint Edit (Experimental)",
+   "description": "Fill the mask with black and redraw it with the community krea2_inpaint_edit v2 LoRA, 8 steps and CFG 1.",
+   "tags": [
+    "Inpaint",
+    "Image Edit",
+    "Experimental"
+   ],
+   "preview": "SDMLX_Krea2_Inpaint_Edit-1.jpg",
+   "needs": {
+    "models": [
+     "krea2_turbo",
+     "qwen3vl_4b",
+     "qwen_vae",
+     "krea2_inpaint"
+    ]
+   },
+   "replace": {
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors",
+    "diffusion_models/Krea 2/krea2_turbo_1.0.safetensors": "diffusion_models/krea2_turbo_int8_convrot.safetensors"
+   }
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_distilled_t2v.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Text to Video (distilled)",
+   "description": "Generate video from text in 8 steps at half resolution and 3 at full resolution. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+   "tags": [
+    "Video",
+    "Text to Video"
+   ],
+   "preview": "sdmlx_ltx23_distilled_t2v.mp4",
+   "needs": {
+    "models": [
+     "ltx23",
+     "gemma3"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Text to Video (distilled)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nDistilled uses 8 steps at half resolution and 3 at full resolution with CFG 1. It ignores the negative prompt.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_distilled_i2v.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Image to Video (distilled)",
+   "description": "Animate a starting image from Load Image. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+   "tags": [
+    "Video",
+    "Image to Video"
+   ],
+   "preview": "sdmlx_ltx23_distilled_i2v.mp4",
+   "needs": {
+    "models": [
+     "ltx23",
+     "gemma3"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Image to Video (distilled)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nDistilled uses 8 steps at half resolution and 3 at full resolution with CFG 1. It ignores the negative prompt.\nChoose a starting image in Load Image.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License",
+   "nodes": {
+    "6": [
+     0,
+     "krea2_livingroom.png"
+    ],
+    "3": [
+     0,
+     "Slow, steady camera push into a cozy living room. The curtains move gently in a light breeze, soft warm light, quiet room ambience."
+    ]
+   }
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_distilled_rife.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Text to Video + RIFE",
+   "description": "Generate a video from text and double the frame rate with RIFE. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+   "tags": [
+    "Video",
+    "Text to Video"
+   ],
+   "preview": "sdmlx_ltx23_distilled_rife.mp4",
+   "needs": {
+    "models": [
+     "ltx23",
+     "gemma3",
+     "rife"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Text to Video + RIFE\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nDistilled uses 8 steps at half resolution and 3 at full resolution with CFG 1. It ignores the negative prompt.\nRIFE then doubles the frame rate (rife/RIFE-4.25).\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch fps in Create Video to frame_rate in Conditioning. When using RIFE, multiply the frame rate by the interpolation factor.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_dev_t2v.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Text to Video (Dev, 30 Steps)",
+   "description": "Generate video at full Dev quality with CFG and STG. Select an LTX-2.3 Dev package such as sulphur dev.",
+   "tags": [
+    "Video",
+    "Text to Video"
+   ],
+   "preview": "sdmlx_ltx23_dev_t2v.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Text to Video (Dev, 30 Steps)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nThe Dev model uses 30 steps and CFG 3. It runs more slowly than distilled, follows the prompt more closely and uses the negative prompt.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_dev_lora.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Dev with LoRA",
+   "description": "Add your own LTX LoRAs to the Dev workflow using a LoRA loader. Select an LTX-2.3 Dev package such as sulphur dev.",
+   "tags": [
+    "Video",
+    "LoRA"
+   ],
+   "preview": "sdmlx_ltx23_dev_lora.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Dev with LoRA\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n\nThe Dev model uses 30 steps and CFG 3. It runs more slowly than distilled, follows the prompt more closely and uses the negative prompt.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_keyframes_experimental.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Keyframes (Experimental)",
+   "description": "Generate a video between the first and last images. Select an LTX-2.3 Dev package such as sulphur dev and load the Distill LoRA.",
+   "tags": [
+    "Video",
+    "Experimental"
+   ],
+   "preview": "sdmlx_ltx23_keyframes_experimental.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3",
+     "ltx23_distill_lora"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Keyframes (Experimental)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n  loras/LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors (7.6 GB)\n\nChoose the first and last images. Add intermediate images using frame_index as needed. This requires the Dev model and the Distilled LoRA.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License",
+   "nodes": {
+    "6": [
+     0,
+     "cup.png"
+    ],
+    "7": [
+     0,
+     "cat-small.png"
+    ]
+   }
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_faceid.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: FaceID (Portrait)",
+   "description": "Animate a portrait with FaceID Conditioning and optional ArcFace. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Load the portrait in Load Image, place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+   "tags": [
+    "Video",
+    "FaceID"
+   ],
+   "preview": "sdmlx_ltx23_faceid.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3",
+     "ltx23_distill_lora",
+     "ltx23_faceid"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: FaceID (Portrait)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n  loras/LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors (7.6 GB)\n  loras/LTX/Best_FaceID_v1.0_LoRA.safetensors (2.5 GB)\n\nChoose a portrait in Load Image. Start the prompt with ref_t2v: and describe what the person does.\nSet the Distilled LoRA strength to 0.5 and the FaceID LoRA strength to 1.0.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License",
+   "nodes": {
+    "8": [
+     0,
+     "woman.png"
+    ]
+   }
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_faceid_compact.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: Compact FaceID",
+   "description": "Use a single FaceID node for the portrait and LoRA. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+   "tags": [
+    "Video",
+    "FaceID"
+   ],
+   "preview": "sdmlx_ltx23_faceid_compact.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3",
+     "ltx23_distill_lora",
+     "ltx23_faceid"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: Compact FaceID\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n  loras/LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors (7.6 GB)\n  loras/LTX/Best_FaceID_v1.0_LoRA.safetensors (2.5 GB)\n\nChoose a portrait in Load Image. Start the prompt with ref_t2v: and describe what the person does.\nSet the Distilled LoRA strength to 0.5 and the FaceID LoRA strength to 1.0.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License",
+   "nodes": {
+    "8": [
+     0,
+     "woman.png"
+    ]
+   }
+  },
+  {
+   "file": "ltx23/sdmlx_ltx23_faceid_i2v.json",
+   "group": "LTX-2.3",
+   "title": "LTX-2.3: FaceID with a Starting Image",
+   "description": "Animate a portrait using a separate starting image. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+   "tags": [
+    "Video",
+    "FaceID",
+    "Image to Video"
+   ],
+   "preview": "sdmlx_ltx23_faceid_i2v.mp4",
+   "needs": {
+    "models": [
+     "ltx23_dev",
+     "gemma3",
+     "ltx23_distill_lora",
+     "ltx23_faceid"
+    ]
+   },
+   "set": {
+    "SDMLX_CheckpointLoader": [
+     0,
+     "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx"
+    ]
+   },
+   "replace": {
+    "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors": "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors"
+   },
+   "note": "LTX-2.3: FaceID with a Starting Image\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n  loras/LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors (7.6 GB)\n  loras/LTX/Best_FaceID_v1.0_LoRA.safetensors (2.5 GB)\n\nChoose a portrait in Load Image. Start the prompt with ref_t2v: and describe what the person does.\nSet the Distilled LoRA strength to 0.5 and the FaceID LoRA strength to 1.0.\nChoose a separate starting image for the video.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License",
+   "nodes": {
+    "6": [
+     0,
+     "woman.png"
+    ],
+    "9": [
+     0,
+     "woman.png"
+    ]
+   }
+  },
+  {
+   "file": "SDMLX_Ideogram46_T2I.json",
+   "group": "Ideogram 4.6",
+   "title": "Ideogram 4.6: Text to Image",
+   "description": "Generate images including lettering with Ideogram 4.6 [dev] (INT8) in 12 steps without CFG. Non-commercial use only.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "SDMLX_Ideogram46_T2I-1.jpg",
+   "needs": {
+    "models": [
+     "ideogram46",
+     "ideogram46_magic",
+     "qwen3vl_8b",
+     "flux2_vae"
+    ]
+   }
+  },
+  {
+   "file": "SDMLX_MiniMaxH3_T2I.json",
+   "group": "MiniMax H3 Image",
+   "title": "MiniMax H3 Image: Text to Image",
+   "description": "Generate at 2048 × 2048 or larger with MiniMax H3 Image (INT8) in 6 steps without CFG. The model streams from disk in blocks to reduce memory use.",
+   "tags": [
+    "Text to Image"
+   ],
+   "preview": "SDMLX_MiniMaxH3_T2I-1.jpg",
+   "needs": {
+    "models": [
+     "h3_image",
+     "h3_te",
+     "h3_vae"
+    ]
+   }
+  }
+ ],
+ "models": {
+  "SDXL": [
+   "SDXL"
+  ],
+  "FLUX.2 Klein": [
+   "FLUX.2 Klein"
+  ],
+  "MOSS": [
+   "MOSS Image"
+  ],
+  "Qwen Image 2.1": [
+   "Qwen Image 2.1"
+  ],
+  "Z-Image": [
+   "Z-Image"
+  ],
+  "Krea 2": [
+   "Krea 2"
+  ],
+  "LTX-2.3": [
+   "LTX-2.3"
+  ],
+  "Ideogram 4.6": [
+   "Ideogram 4.6"
+  ],
+  "MiniMax H3 Image": [
+   "MiniMax H3 Image"
+  ]
+ }
+}

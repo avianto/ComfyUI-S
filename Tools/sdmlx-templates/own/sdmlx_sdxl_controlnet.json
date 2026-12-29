@@ -1,0 +1,934 @@
+{
+ "id": "d013866d-d1b1-4ea7-9a66-c864772bc882",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 14,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    360,
+    145
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt_name",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_assist",
+     "name": "memory_assist",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_assist"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "source_contract",
+     "name": "source_contract",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "source_contract"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    },
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1,
+      2
+     ]
+    },
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader"
+   },
+   "widgets_values": [
+    "",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    210
+   ],
+   "size": [
+    360,
+    515
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "choose file to upload",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      8
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Source for edges",
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "lighthouse.jpg",
+    "image"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    410,
+    0
+   ],
+   "size": [
+    390,
+    190
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "mlx_clip",
+     "type": "CLIP",
+     "link": 1
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Positive prompt",
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "A glowing lighthouse at blue hour, sweeping beams of warm light across the dark ocean, a starry violet sky, dramatic clouds, Japanese woodblock print, deep indigo and gold, crisp graphic shapes"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    410,
+    260
+   ],
+   "size": [
+    390,
+    115
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "mlx_clip",
+     "type": "CLIP",
+     "link": 2
+    },
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONDITIONING",
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Negative prompt",
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "text, watermark, signature, blurry, distorted"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "EmptyLatentImage",
+   "pos": [
+    410,
+    840
+   ],
+   "size": [
+    390,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "batch_size",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    832,
+    1152,
+    1
+   ]
+  },
+  {
+   "id": 6,
+   "type": "SDMLX_KSampler",
+   "pos": [
+    1280,
+    0
+   ],
+   "size": [
+    375,
+    960
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "sdmlx_model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "localized_name": "vae",
+     "name": "mlx_vae",
+     "type": "VAE",
+     "link": 4
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 5
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 7
+    },
+    {
+     "localized_name": "speed_patch_input",
+     "name": "speed_patch_input",
+     "shape": 7,
+     "type": "sdmlx_speed_patch",
+     "link": null
+    },
+    {
+     "localized_name": "spectrum_acceleration_advanced",
+     "name": "spectrum_acceleration_advanced",
+     "shape": 7,
+     "type": "sdmlx_spectrum_acceleration",
+     "link": null
+    },
+    {
+     "localized_name": "sampler_zoo",
+     "name": "sampler_zoo",
+     "shape": 7,
+     "type": "sdmlx_sampler_zoo",
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "force_no_cfg",
+     "name": "force_no_cfg",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "force_no_cfg"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "speed_patch",
+     "name": "speed_patch",
+     "type": "COMBO",
+     "widget": {
+      "name": "speed_patch"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "patch_strength",
+     "name": "patch_strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "patch_strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "spectrum_acceleration",
+     "name": "spectrum_acceleration",
+     "type": "COMBO",
+     "widget": {
+      "name": "spectrum_acceleration"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "preview",
+     "name": "preview",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "preview"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      13
+     ]
+    },
+    {
+     "localized_name": "latent",
+     "name": "latent",
+     "type": "LATENT",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_KSampler"
+   },
+   "widgets_values": [
+    12842,
+    "fixed",
+    20,
+    5.5,
+    "euler",
+    "simple",
+    false,
+    1,
+    "None",
+    1,
+    "off",
+    false
+   ]
+  },
+  {
+   "id": 7,
+   "type": "SDMLX_ControlNetUnionLoader",
+   "pos": [
+    410,
+    445
+   ],
+   "size": [
+    390,
+    95
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "control_net_name",
+     "name": "control_net_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "control_net_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CONTROL_NET",
+     "name": "CONTROL_NET",
+     "type": "CONTROL_NET",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_ControlNetUnionLoader"
+   },
+   "widgets_values": [
+    "xinsir-controlnet-union-sdxl-1.0-promax.safetensors"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "SDMLX_Canny",
+   "pos": [
+    410,
+    605
+   ],
+   "size": [
+    390,
+    130
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "localized_name": "low_threshold",
+     "name": "low_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "low_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "high_threshold",
+     "name": "high_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "high_threshold"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "edges",
+     "name": "edges",
+     "type": "IMAGE",
+     "links": [
+      12,
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_Canny"
+   },
+   "widgets_values": [
+    0.1,
+    0.25
+   ]
+  },
+  {
+   "id": 9,
+   "type": "SDMLX_ApplyControlNet",
+   "pos": [
+    850,
+    0
+   ],
+   "size": [
+    380,
+    315
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 10
+    },
+    {
+     "localized_name": "control_net",
+     "name": "mlx_controlnet",
+     "type": "CONTROL_NET",
+     "link": 11
+    },
+    {
+     "localized_name": "control_image",
+     "name": "control_image",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "localized_name": "controlnet_scheduler",
+     "name": "controlnet_scheduler",
+     "shape": 7,
+     "type": "sdmlx_schedule",
+     "link": null
+    },
+    {
+     "localized_name": "control_type",
+     "name": "control_type",
+     "type": "COMBO",
+     "widget": {
+      "name": "control_type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "start_percent",
+     "name": "start_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "end_percent",
+     "name": "end_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resize_mode",
+     "name": "resize_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "resize_mode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      5
+     ]
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_ApplyControlNet"
+   },
+   "widgets_values": [
+    "line to canny",
+    0.85,
+    0,
+    0.85,
+    "crop center"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "PreviewImage",
+   "pos": [
+    1705,
+    0
+   ],
+   "size": [
+    660,
+    960
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 11,
+   "type": "PreviewImage",
+   "pos": [
+    850,
+    390
+   ],
+   "size": [
+    380,
+    570
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [],
+   "title": "Control image · edges",
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 12,
+   "type": "Note",
+   "pos": [
+    0,
+    795
+   ],
+   "size": [
+    360,
+    165
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Canny · SDXL",
+   "properties": {},
+   "widgets_values": [
+    "Replace the photo to guide a new scene. Lower both Canny thresholds to keep finer lines. Adjust strength or end_percent to change how closely the result follows the edges. Set strength to 0 for comparison."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   1,
+   3,
+   0,
+   "CLIP"
+  ],
+  [
+   2,
+   1,
+   1,
+   4,
+   0,
+   "CLIP"
+  ],
+  [
+   3,
+   1,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   1,
+   2,
+   6,
+   1,
+   "VAE"
+  ],
+  [
+   5,
+   9,
+   0,
+   6,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   6,
+   9,
+   1,
+   6,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   5,
+   0,
+   6,
+   4,
+   "LATENT"
+  ],
+  [
+   8,
+   2,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ],
+  [
+   9,
+   3,
+   0,
+   9,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   4,
+   0,
+   9,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   7,
+   0,
+   9,
+   2,
+   "CONTROL_NET"
+  ],
+  [
+   12,
+   8,
+   0,
+   9,
+   3,
+   "IMAGE"
+  ],
+  [
+   13,
+   6,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   8,
+   0,
+   11,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.53,
+   "offset": [
+    75,
+    100
+   ]
+  }
+ },
+ "version": 0.4
+}

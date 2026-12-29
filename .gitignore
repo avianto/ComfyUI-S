@@ -1,0 +1,11 @@
+.xcbuild/
+.build/
+.swiftpm/
+data/
+*.xcresult
+.DS_Store
+build/
+dist/
+
+__pycache__/
+*.pyc

@@ -1,0 +1,165 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "fox.png"
+  }
+ },
+ "2": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "beach.png"
+  }
+ },
+ "3": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "2",
+    0
+   ],
+   "upscale_method": "area",
+   "width": 512,
+   "height": 0,
+   "crop": "disabled"
+  }
+ },
+ "4": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "1",
+    0
+   ],
+   "upscale_method": "area",
+   "width": 400,
+   "height": 0,
+   "crop": "disabled"
+  }
+ },
+ "10": {
+  "class_type": "ColorMatch",
+  "inputs": {
+   "image_ref": [
+    "3",
+    0
+   ],
+   "image_target": [
+    "4",
+    0
+   ],
+   "method": "mkl",
+   "strength": 1.0,
+   "multithread": true
+  }
+ },
+ "11": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "ColorMatch",
+  "inputs": {
+   "image_ref": [
+    "3",
+    0
+   ],
+   "image_target": [
+    "4",
+    0
+   ],
+   "method": "reinhard",
+   "strength": 1.0,
+   "multithread": true
+  }
+ },
+ "13": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "ColorMatch",
+  "inputs": {
+   "image_ref": [
+    "3",
+    0
+   ],
+   "image_target": [
+    "4",
+    0
+   ],
+   "method": "hm",
+   "strength": 1.0,
+   "multithread": true
+  }
+ },
+ "15": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "14",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "ColorMatch",
+  "inputs": {
+   "image_ref": [
+    "3",
+    0
+   ],
+   "image_target": [
+    "4",
+    0
+   ],
+   "method": "hm-mkl-hm",
+   "strength": 1.0,
+   "multithread": true
+  }
+ },
+ "17": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "16",
+    0
+   ]
+  }
+ },
+ "30": {
+  "class_type": "ColorMatch",
+  "inputs": {
+   "image_ref": [
+    "3",
+    0
+   ],
+   "image_target": [
+    "4",
+    0
+   ],
+   "method": "mkl",
+   "strength": 0.5,
+   "multithread": true
+  }
+ },
+ "31": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "30",
+    0
+   ]
+  }
+ }
+}

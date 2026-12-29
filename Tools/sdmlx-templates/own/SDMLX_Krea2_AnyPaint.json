@@ -1,0 +1,750 @@
+{
+ "id": "56f08d8e-1786-5ff6-8f8a-eea078621273",
+ "revision": 0,
+ "last_node_id": 1002,
+ "last_link_id": 18,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    400,
+    130
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ckpt_name",
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "memory_assist",
+     "name": "memory_assist",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_assist"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MLX_MODEL",
+     "name": "MLX_MODEL",
+     "type": "MLX_MODEL",
+     "links": [
+      1
+     ]
+    },
+    {
+     "localized_name": "MLX_CLIP",
+     "name": "MLX_CLIP",
+     "type": "MLX_CLIP",
+     "links": [
+      5,
+      12
+     ]
+    },
+    {
+     "localized_name": "MLX_VAE",
+     "name": "MLX_VAE",
+     "type": "MLX_VAE",
+     "links": [
+      4,
+      13,
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "input_ue_unconnectable": {},
+     "version": "7.8"
+    }
+   },
+   "widgets_values": [
+    "diffusion_models/krea2/Krea-2-Turbo-Alis-MLX-8bit/transformer_8bit.safetensors",
+    "auto",
+    "auto"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 4,
+   "type": "SDMLX_LoraLoader",
+   "pos": [
+    500,
+    -200
+   ],
+   "size": [
+    430,
+    160
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 1
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_LoraLoader"
+   },
+   "widgets_values": [
+    "Krea2/krea2_anypaint_rank32.safetensors",
+    1.0,
+    true
+   ]
+  },
+  {
+   "id": 5,
+   "type": "Krea2AnyPaintModelPatch",
+   "pos": [
+    960,
+    -200
+   ],
+   "size": [
+    330,
+    180
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "sdmlx_model",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "sdmlx_model",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Krea2AnyPaintModelPatch"
+   },
+   "widgets_values": [
+    true
+   ]
+  },
+  {
+   "id": 6,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    520
+   ],
+   "size": [
+    340,
+    480
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "image"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "woman.png",
+    "image"
+   ],
+   "title": "Image + mask (right-click → Open in MaskEditor)",
+   "color": "#2b3a1f",
+   "bgcolor": "#3b5229"
+  },
+  {
+   "id": 7,
+   "type": "Krea2AnyPaintPrepare",
+   "pos": [
+    500,
+    300
+   ],
+   "size": [
+    360,
+    290
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "generated_mask",
+     "type": "MASK",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "semantic_reference",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "known_image",
+     "type": "IMAGE",
+     "slot_index": 1,
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "generated_mask",
+     "type": "MASK",
+     "slot_index": 2,
+     "links": []
+    },
+    {
+     "name": "keep_mask",
+     "type": "MASK",
+     "slot_index": 3,
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "canvas_width",
+     "type": "INT",
+     "slot_index": 4,
+     "links": []
+    },
+    {
+     "name": "canvas_height",
+     "type": "INT",
+     "slot_index": 5,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Krea2AnyPaintPrepare"
+   },
+   "widgets_values": [
+    0,
+    0,
+    0,
+    0,
+    384,
+    32
+   ],
+   "color": "#233",
+   "bgcolor": "#355"
+  },
+  {
+   "id": 8,
+   "type": "Krea2AnyPaintEncode",
+   "pos": [
+    960,
+    300
+   ],
+   "size": [
+    450,
+    275
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "mlx_clip",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "mlx_vae",
+     "link": 13
+    },
+    {
+     "name": "semantic_reference",
+     "type": "IMAGE",
+     "link": 9
+    },
+    {
+     "name": "known_image",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "keep_mask",
+     "type": "MASK",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Krea2AnyPaintEncode"
+   },
+   "widgets_values": [
+    "a woman with a red silk scarf around her neck, soft daylight, natural photo, consistent lighting and detail",
+    true
+   ]
+  },
+  {
+   "id": 9,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    500,
+    0
+   ],
+   "size": [
+    430,
+    150
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 10,
+   "type": "SDMLX_KSampler",
+   "pos": [
+    1420,
+    0
+   ],
+   "size": [
+    390,
+    475
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 3
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 4
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 14
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 6
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_KSampler"
+   },
+   "widgets_values": [
+    2026,
+    "randomize",
+    8,
+    1.0,
+    "euler",
+    "simple",
+    false,
+    1.0,
+    "None",
+    1.0,
+    "off",
+    false
+   ]
+  },
+  {
+   "id": 11,
+   "type": "SDMLX_VAEDecode",
+   "pos": [
+    1800,
+    0
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_latent",
+     "type": "mlx_latent,LATENT",
+     "link": 16
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 12,
+   "type": "SaveImage",
+   "pos": [
+    2100,
+    0
+   ],
+   "size": [
+    480,
+    540
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 18
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "Krea2_AnyPaint"
+   ]
+  },
+  {
+   "id": 1002,
+   "type": "Note",
+   "pos": [
+    0,
+    -520
+   ],
+   "size": [
+    1120,
+    260
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Krea 2 AnyPaint (community LoRA yijunwang2/krea2-anypaint)\n\nPlace krea2_anypaint_rank32.safetensors in the Krea2 LoRA folder.\n\n1. Choose an image in Load Image. Right-click, select Open in MaskEditor, paint the area to replace in white and save. The rest stays unchanged.\n2. In AnyPaint Encode, describe the entire image you want to create. Include areas you want to keep.\n3. Run.\n\nFor outpainting, increase left, top, right or bottom in Prepare. You can leave the mask empty. boundary_redraw_px redraws a 32 px border to blend the seam.\nThe author uses Krea 2 Turbo, 8 steps, CFG 1, euler/simple and kv_cache enabled."
+   ],
+   "color": "#432",
+   "bgcolor": "#653",
+   "title": "Instructions"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MLX_MODEL"
+  ],
+  [
+   2,
+   4,
+   0,
+   5,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   3,
+   5,
+   0,
+   10,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   4,
+   1,
+   2,
+   10,
+   1,
+   "MLX_VAE"
+  ],
+  [
+   5,
+   1,
+   1,
+   9,
+   0,
+   "MLX_CLIP"
+  ],
+  [
+   6,
+   9,
+   0,
+   10,
+   3,
+   "mlx_conditioning"
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   6,
+   1,
+   7,
+   1,
+   "MASK"
+  ],
+  [
+   9,
+   7,
+   0,
+   8,
+   2,
+   "IMAGE"
+  ],
+  [
+   10,
+   7,
+   1,
+   8,
+   3,
+   "IMAGE"
+  ],
+  [
+   11,
+   7,
+   3,
+   8,
+   4,
+   "MASK"
+  ],
+  [
+   12,
+   1,
+   1,
+   8,
+   0,
+   "MLX_CLIP"
+  ],
+  [
+   13,
+   1,
+   2,
+   8,
+   1,
+   "MLX_VAE"
+  ],
+  [
+   14,
+   8,
+   0,
+   10,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   15,
+   8,
+   1,
+   10,
+   4,
+   "LATENT"
+  ],
+  [
+   16,
+   10,
+   1,
+   11,
+   0,
+   "mlx_latent"
+  ],
+  [
+   17,
+   1,
+   2,
+   11,
+   1,
+   "MLX_VAE"
+  ],
+  [
+   18,
+   11,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "🍏 Krea 2 AnyPaint",
+   "bounding": [
+    -10,
+    -300,
+    2400,
+    1100
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    60,
+    420
+   ]
+  }
+ },
+ "version": 0.4
+}

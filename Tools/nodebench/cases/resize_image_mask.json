@@ -1,0 +1,123 @@
+{
+ "1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "fox.png"
+  }
+ },
+ "10": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "1",
+    0
+   ],
+   "resize_type": "scale dimensions",
+   "scale_method": "lanczos",
+   "resize_type.width": 500,
+   "resize_type.height": 300,
+   "resize_type.crop": "center"
+  }
+ },
+ "11": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "10",
+    0
+   ]
+  }
+ },
+ "12": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "1",
+    0
+   ],
+   "resize_type": "scale by multiplier",
+   "scale_method": "area",
+   "resize_type.multiplier": 0.37
+  }
+ },
+ "13": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "12",
+    0
+   ]
+  }
+ },
+ "14": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "1",
+    0
+   ],
+   "resize_type": "scale longer dimension",
+   "scale_method": "bilinear",
+   "resize_type.longer_size": 640
+  }
+ },
+ "15": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "14",
+    0
+   ]
+  }
+ },
+ "16": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "1",
+    0
+   ],
+   "resize_type": "scale total pixels",
+   "scale_method": "bicubic",
+   "resize_type.megapixels": 0.3
+  }
+ },
+ "17": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "16",
+    0
+   ]
+  }
+ },
+ "18": {
+  "class_type": "ResizeImageMaskNode",
+  "inputs": {
+   "input": [
+    "1",
+    0
+   ],
+   "resize_type": "scale to multiple",
+   "scale_method": "nearest-exact",
+   "resize_type.multiple": 64
+  }
+ },
+ "19": {
+  "class_type": "PreviewImage",
+  "inputs": {
+   "images": [
+    "18",
+    0
+   ]
+  }
+ },
+ "40": {
+  "class_type": "SaveText",
+  "inputs": {
+   "text": "hello",
+   "filename_prefix": "nodebench/t",
+   "format": "txt"
+  }
+ }
+}

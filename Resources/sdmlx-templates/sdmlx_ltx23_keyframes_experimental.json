@@ -1,0 +1,1173 @@
+{
+ "id": "bf06baee-874e-45b3-aafe-6d8aa358b333",
+ "revision": 0,
+ "last_node_id": 12,
+ "last_link_id": 15,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "SDMLX_CheckpointLoader",
+   "pos": [
+    40,
+    80
+   ],
+   "size": [
+    400,
+    150
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "ckpt_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "ckpt_name"
+     },
+     "link": null
+    },
+    {
+     "name": "memory_assist",
+     "type": "COMBO",
+     "widget": {
+      "name": "memory_assist"
+     },
+     "link": null
+    },
+    {
+     "name": "source_contract",
+     "type": "COMBO",
+     "widget": {
+      "name": "source_contract"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      1
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": null
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "LTX-2.3 Dev Model",
+   "properties": {
+    "Node name for S&R": "SDMLX_CheckpointLoader"
+   },
+   "widgets_values": [
+    "sdmlx/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx",
+    "auto",
+    "auto"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 2,
+   "type": "SDMLX_CLIPLoader",
+   "pos": [
+    40,
+    270
+   ],
+   "size": [
+    400,
+    100
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text_encoder_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "text_encoder_name"
+     },
+     "link": null
+    },
+    {
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": [
+      3,
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPLoader"
+   },
+   "widgets_values": [
+    "sdmlx/text_encoders/gemma-3-12b-it-4bit.sdmlx",
+    "ltx2"
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 3,
+   "type": "SDMLX_LoraLoader",
+   "pos": [
+    480,
+    80
+   ],
+   "size": [
+    400,
+    180
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 1
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "lora_scheduler",
+     "type": "sdmlx_schedule",
+     "shape": 7,
+     "link": null
+    },
+    {
+     "name": "lora_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "lora_name"
+     },
+     "link": null
+    },
+    {
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "name": "enabled",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "enabled"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "links": [
+      10
+     ]
+    },
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "links": null
+    }
+   ],
+   "title": "Transient DMD (required)",
+   "properties": {
+    "Node name for S&R": "SDMLX_LoraLoader"
+   },
+   "widgets_values": [
+    "LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+    0.5,
+    true
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 4,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    40,
+    430
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 3
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "Positive Prompt",
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "A ceramic cup on a wooden table gradually transforms into a small cat sitting on the same table, fixed camera, coherent natural motion."
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "SDMLX_CLIPTextEncode",
+   "pos": [
+    40,
+    710
+   ],
+   "size": [
+    400,
+    170
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "mlx_clip",
+     "type": "mlx_clip",
+     "link": 4
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mlx_conditioning",
+     "type": "mlx_conditioning",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "Negative Prompt",
+   "properties": {
+    "Node name for S&R": "SDMLX_CLIPTextEncode"
+   },
+   "widgets_values": [
+    "blurry, jitter, distorted, duplicate objects, text, watermark"
+   ],
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 6,
+   "type": "SDMLX_LoadImageScale",
+   "pos": [
+    480,
+    330
+   ],
+   "size": [
+    400,
+    430
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "localized_name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "name": "scale_to_mp",
+     "localized_name": "scale_to_mp",
+     "type": "FLOAT",
+     "widget": {
+      "name": "scale_to_mp"
+     },
+     "link": null
+    },
+    {
+     "name": "original_size",
+     "localized_name": "original_size",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "original_size"
+     },
+     "link": null
+    },
+    {
+     "name": "upload",
+     "localized_name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      7
+     ],
+     "localized_name": "image"
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null,
+     "localized_name": "mask"
+    }
+   ],
+   "title": "Start Frame",
+   "properties": {
+    "Node name for S&R": "SDMLX_LoadImageScale"
+   },
+   "widgets_values": [
+    "cup.png",
+    1,
+    true,
+    "image"
+   ],
+   "color": "#232",
+   "bgcolor": "#353",
+   "widgets_values_named": {
+    "image": "cup.png",
+    "scale_to_mp": 1,
+    "original_size": true,
+    "upload": "image"
+   }
+  },
+  {
+   "id": 7,
+   "type": "SDMLX_LoadImageScale",
+   "pos": [
+    920,
+    330
+   ],
+   "size": [
+    400,
+    430
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "localized_name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "name": "scale_to_mp",
+     "localized_name": "scale_to_mp",
+     "type": "FLOAT",
+     "widget": {
+      "name": "scale_to_mp"
+     },
+     "link": null
+    },
+    {
+     "name": "original_size",
+     "localized_name": "original_size",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "original_size"
+     },
+     "link": null
+    },
+    {
+     "name": "upload",
+     "localized_name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      8
+     ],
+     "localized_name": "image"
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null,
+     "localized_name": "mask"
+    }
+   ],
+   "title": "End Frame",
+   "properties": {
+    "Node name for S&R": "SDMLX_LoadImageScale"
+   },
+   "widgets_values": [
+    "cat-small.png",
+    1,
+    true,
+    "image"
+   ],
+   "color": "#232",
+   "bgcolor": "#353",
+   "widgets_values_named": {
+    "image": "cat-small.png",
+    "scale_to_mp": 1,
+    "original_size": true,
+    "upload": "image"
+   }
+  },
+  {
+   "id": 8,
+   "type": "SDMLXLTX2KeyframeConditioning",
+   "pos": [
+    480,
+    820
+   ],
+   "size": [
+    400,
+    620
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 5
+    },
+    {
+     "name": "start_image",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "end_image",
+     "type": "IMAGE",
+     "link": 8
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "name": "frames",
+     "type": "INT",
+     "widget": {
+      "name": "frames"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_rate",
+     "type": "FLOAT",
+     "widget": {
+      "name": "frame_rate"
+     },
+     "link": null
+    },
+    {
+     "name": "start_strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_strength"
+     },
+     "link": null
+    },
+    {
+     "name": "end_strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_strength"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_1",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_1"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_1",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_1"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_2",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_2"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_2",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_2"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_3",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_3"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_3",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_3"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_4",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_4"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_4",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_4"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_5",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_5"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_5",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_5"
+     },
+     "link": null
+    },
+    {
+     "name": "frame_index_6",
+     "type": "INT",
+     "widget": {
+      "name": "frame_index_6"
+     },
+     "link": null
+    },
+    {
+     "name": "strength_6",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength_6"
+     },
+     "link": null
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "shape": 7,
+     "link": 6
+    },
+    {
+     "name": "image_1",
+     "type": "IMAGE",
+     "shape": 7,
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "links": [
+      9
+     ]
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXLTX2KeyframeConditioning"
+   },
+   "widgets_values": [
+    704,
+    448,
+    49,
+    24.0,
+    1.0,
+    1.0,
+    24,
+    1.0,
+    8,
+    1.0,
+    16,
+    1.0,
+    32,
+    1.0,
+    40,
+    1.0,
+    41,
+    1.0
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 9,
+   "type": "SDMLXLTX2Sampler",
+   "pos": [
+    920,
+    820
+   ],
+   "size": [
+    400,
+    380
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "sdmlx_model",
+     "type": "sdmlx_model",
+     "link": 10
+    },
+    {
+     "name": "positive",
+     "type": "mlx_conditioning",
+     "link": 9
+    },
+    {
+     "name": "negative",
+     "type": "mlx_conditioning",
+     "link": 12
+    },
+    {
+     "name": "latent_image",
+     "type": "mlx_latent",
+     "link": 13
+    },
+    {
+     "name": "mlx_vae",
+     "type": "mlx_vae",
+     "link": 11
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "name": "sampling_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampling_mode"
+     },
+     "link": null
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": null
+    },
+    {
+     "name": "cfg_scale",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg_scale"
+     },
+     "link": null
+    },
+    {
+     "name": "stg_scale",
+     "type": "FLOAT",
+     "widget": {
+      "name": "stg_scale"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "frames",
+     "type": "IMAGE",
+     "links": [
+      14
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "mlx_latent",
+     "links": null
+    },
+    {
+     "name": "last_frame",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SDMLXLTX2Sampler"
+   },
+   "widgets_values": [
+    42,
+    "fixed",
+    "model standard",
+    30,
+    3.0,
+    1.0
+   ],
+   "color": "#2a363b",
+   "bgcolor": "#3f5159"
+  },
+  {
+   "id": 10,
+   "type": "CreateVideo",
+   "pos": [
+    1360,
+    820
+   ],
+   "size": [
+    300,
+    140
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "shape": 7,
+     "link": 2
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "CreateVideo"
+   },
+   "widgets_values": [
+    24.0
+   ]
+  },
+  {
+   "id": 11,
+   "type": "SaveVideo",
+   "pos": [
+    1700,
+    820
+   ],
+   "size": [
+    360,
+    200
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 15
+    },
+    {
+     "name": "filename_prefix",
+     "type": "STRING",
+     "widget": {
+      "name": "filename_prefix"
+     },
+     "link": null
+    },
+    {
+     "name": "format",
+     "type": "COMBO",
+     "widget": {
+      "name": "format"
+     },
+     "link": null
+    },
+    {
+     "name": "codec",
+     "type": "COMBO",
+     "widget": {
+      "name": "codec"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "Node name for S&R": "SaveVideo"
+   },
+   "widgets_values": [
+    "video/sdmlx_ltx2_keyframe_interpolation",
+    "auto",
+    "auto"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "Note",
+   "pos": [
+    20,
+    1000
+   ],
+   "size": [
+    790,
+    800
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "LTX-2.3: Keyframes (Experimental)\n\nFiles in the models folder\n  SDMLX/LTX-2.3/ltx-2.3-dev-mlx-q8.sdmlx (folder, 30 GB)\n  SDMLX/text_encoders/gemma-3-12b-it-4bit.sdmlx (folder, 8 GB)\n  loras/LTX/ltx-2.3-22b-distilled-lora-384-1.1.safetensors (7.6 GB)\n\nChoose the first and last images. Add intermediate images using frame_index as needed. This requires the Dev model and the Distilled LoRA.\n\nSet frames to a multiple of 8 plus 1 (49, 97, 121…). Choose width and height in multiples of 64.\nMatch frame_rate in Conditioning to fps in Create Video.\nConnect your own LoRAs between the loader and the sampler.\nLicense: LTX-2 Community License"
+   ],
+   "title": "Keyframes — Experimental Workflow"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   3,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   2,
+   9,
+   1,
+   10,
+   1,
+   "AUDIO"
+  ],
+  [
+   3,
+   2,
+   0,
+   4,
+   0,
+   "mlx_clip"
+  ],
+  [
+   4,
+   2,
+   0,
+   5,
+   0,
+   "mlx_clip"
+  ],
+  [
+   5,
+   4,
+   0,
+   8,
+   0,
+   "mlx_conditioning"
+  ],
+  [
+   6,
+   5,
+   0,
+   8,
+   21,
+   "mlx_conditioning"
+  ],
+  [
+   7,
+   6,
+   0,
+   8,
+   1,
+   "IMAGE"
+  ],
+  [
+   8,
+   7,
+   0,
+   8,
+   2,
+   "IMAGE"
+  ],
+  [
+   9,
+   8,
+   0,
+   9,
+   1,
+   "mlx_conditioning"
+  ],
+  [
+   10,
+   3,
+   0,
+   9,
+   0,
+   "sdmlx_model"
+  ],
+  [
+   11,
+   1,
+   2,
+   9,
+   4,
+   "mlx_vae"
+  ],
+  [
+   12,
+   8,
+   1,
+   9,
+   2,
+   "mlx_conditioning"
+  ],
+  [
+   13,
+   8,
+   2,
+   9,
+   3,
+   "mlx_latent"
+  ],
+  [
+   14,
+   9,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   10,
+   0,
+   11,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Models",
+   "bounding": [
+    20,
+    20,
+    880,
+    370
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Prompts",
+   "bounding": [
+    20,
+    390,
+    440,
+    510
+   ],
+   "color": "#8A8",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "Keyframes",
+   "bounding": [
+    460,
+    290,
+    880,
+    1180
+   ],
+   "color": "#88A",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "Video Output",
+   "bounding": [
+    1340,
+    780,
+    740,
+    280
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.72,
+   "offset": [
+    30,
+    20
+   ]
+  },
+  "ue_links": [],
+  "links_added_by_ue": [],
+  "comfyui_s": {
+   "models": [
+    "ltx23_dev",
+    "gemma3",
+    "ltx23_distill_lora"
+   ]
+  }
+ },
+ "version": 0.4
+}

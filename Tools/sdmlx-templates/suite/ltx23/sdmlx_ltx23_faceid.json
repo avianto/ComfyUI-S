@@ -1,0 +1,831 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 21,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "SDMLX_CheckpointLoader",
+      "pos": [
+        20,
+        20
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "links": []
+        },
+        {
+          "name": "mlx_vae",
+          "type": "mlx_vae",
+          "links": [
+            11,
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CheckpointLoader"
+      },
+      "widgets_values": [
+        "",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "SDMLX_CLIPLoader",
+      "pos": [
+        20,
+        250
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "links": [
+            1,
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CLIPLoader"
+      },
+      "widgets_values": [
+        "sdmlx/text_encoders/gemma-3-12b-it-4bit.sdmlx",
+        "ltx2"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "SDMLX_CLIPTextEncode",
+      "pos": [
+        440,
+        20
+      ],
+      "size": [
+        400,
+        210
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mlx_conditioning",
+          "type": "mlx_conditioning",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CLIPTextEncode"
+      },
+      "widgets_values": [
+        "ref_t2v: The person from the reference image slowly turns toward the camera and smiles gently. Soft daylight, steady camera, natural movement, quiet room ambience."
+      ],
+      "title": "Positive Prompt"
+    },
+    {
+      "id": 4,
+      "type": "SDMLX_CLIPTextEncode",
+      "pos": [
+        440,
+        280
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mlx_conditioning",
+          "type": "mlx_conditioning",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_CLIPTextEncode"
+      },
+      "widgets_values": [
+        "pc game, console game, video game, cartoon, childish, ugly, artifacts, low resolution, blurry, jagged edges"
+      ],
+      "title": "Negative Prompt (CFG++ only; ignored by Euler)"
+    },
+    {
+      "id": 5,
+      "type": "SDMLX_LTX2Conditioning",
+      "pos": [
+        900,
+        20
+      ],
+      "size": [
+        360,
+        280
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "link": 3
+        },
+        {
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "mlx_latent",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_LTX2Conditioning"
+      },
+      "widgets_values": [
+        512,
+        768,
+        49,
+        24.0,
+        1.0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "SDMLX_LoraLoader",
+      "pos": [
+        900,
+        410
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_LoraLoader"
+      },
+      "widgets_values": [
+        "LTX/Best_FaceID_v1.0_LoRA.safetensors",
+        1.0,
+        true
+      ],
+      "title": "Choose matching Best-FaceID LoRA"
+    },
+    {
+      "id": 7,
+      "type": "SDMLX_LoraLoader",
+      "pos": [
+        900,
+        670
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "mlx_clip",
+          "type": "mlx_clip",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLX_LoraLoader"
+      },
+      "widgets_values": [
+        "LTX DMD/ltx-2.3-22b-distilled-lora-384-1.1.safetensors",
+        0.5,
+        true
+      ],
+      "title": "Official Distill LoRA — strength 0.5"
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        20,
+        520
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "image"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "SDMLXLTX2FaceIDConditioning",
+      "pos": [
+        1300,
+        480
+      ],
+      "size": [
+        420,
+        290
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "link": 7
+        },
+        {
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "link": 8
+        },
+        {
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "link": 9
+        },
+        {
+          "name": "latent",
+          "type": "mlx_latent",
+          "link": 10
+        },
+        {
+          "name": "mlx_vae",
+          "type": "mlx_vae",
+          "link": 11
+        },
+        {
+          "name": "reference_image",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "links": [
+            15
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "links": [
+            16
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "mlx_latent",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "ref_preview",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLXLTX2FaceIDConditioning"
+      },
+      "widgets_values": [
+        "None",
+        1.0,
+        "auto_adjust"
+      ],
+      "title": "FaceID Conditioning — optional ArcFace"
+    },
+    {
+      "id": 10,
+      "type": "PreviewImage",
+      "pos": [
+        1770,
+        500
+      ],
+      "size": [
+        360,
+        350
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Reference crop"
+    },
+    {
+      "id": 11,
+      "type": "SDMLXLTX2Sampler",
+      "pos": [
+        1320,
+        20
+      ],
+      "size": [
+        390,
+        460
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sdmlx_model",
+          "type": "sdmlx_model",
+          "link": 14
+        },
+        {
+          "name": "positive",
+          "type": "mlx_conditioning",
+          "link": 15
+        },
+        {
+          "name": "negative",
+          "type": "mlx_conditioning",
+          "link": 16
+        },
+        {
+          "name": "latent_image",
+          "type": "mlx_latent",
+          "link": 17
+        },
+        {
+          "name": "mlx_vae",
+          "type": "mlx_vae",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "frames",
+          "type": "IMAGE",
+          "links": [
+            19
+          ]
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "mlx_latent",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SDMLXLTX2Sampler",
+        "sdmlxLTXSamplerVersion": 3
+      },
+      "widgets_values": [
+        42,
+        "fixed",
+        "distilled",
+        30,
+        3.0,
+        1.0,
+        8,
+        3,
+        "euler",
+        "euler",
+        "distilled curve",
+        -1.0,
+        -1.0,
+        "Half → Full"
+      ]
+    },
+    {
+      "id": 12,
+      "type": "CreateVideo",
+      "pos": [
+        1720,
+        260
+      ],
+      "size": [
+        360,
+        180
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 19
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24.0
+      ]
+    },
+    {
+      "id": 13,
+      "type": "SaveVideo",
+      "pos": [
+        2140,
+        20
+      ],
+      "size": [
+        460,
+        380
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 21
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "SDMLX_LTX23/best_faceid_portrait_suite_experimental",
+        "auto",
+        "auto"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [
+        20,
+        920
+      ],
+      "size": [
+        960,
+        950
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "LTX2.3 FaceID — SDMLX Suite\n\n1. Select a complete LTX2.3 Dev package in Universal Loader and Gemma3 in CLIP Loader. Community Dev checkpoints use the ordinary Suite Q8 import. No LTX2.5.\n2. Download Best_FaceID_v1.0_LoRA.safetensors from https://huggingface.co/Alissonerdx/LTX-Best-Face-ID into models/loras; select it at strength1.\n3. On Dev, select a compatible Distill LoRA in the second LoRA Loader (example official1.1 at0.5). Native/baked Distilled packages need that second loader disabled, not a second DMD application.\n4. Identity portrait goes to FaceID Conditioning.reference_image. An optional second portrait is the SAME person, not an I2V frame. Use either this conditioning node + LoRA Loader or the compact FaceID model node, not both.\n5. An independent optional start image goes to LTX-2 Conditioning.image. No connection means reference-to-video; with it, FaceID + I2V. Stage1 image strength is editable; stage2 remains1 with the distilled preset.\n6. Prompt starts with ref_t2v:. Sampler distilled, Half → Full8/3, Comfy sigmas. Full and custom controls stay in the sampler. Match Conditioning.frame_rate and CreateVideo.fps.\n7. ArcFace is optional: select the matching projector and install buffalo_l through the existing InsightFace setup. None leaves ordinary FaceID; no MSR, NAG or Character Sheet.\n\nMLX Q8/RNG and community weights are not bit-identical to the author Torch recipe."
+      ],
+      "title": "LTX-2.3 — Start hier"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "mlx_clip"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      0,
+      "mlx_clip"
+    ],
+    [
+      3,
+      3,
+      0,
+      5,
+      0,
+      "mlx_conditioning"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      1,
+      "mlx_conditioning"
+    ],
+    [
+      5,
+      1,
+      0,
+      6,
+      0,
+      "sdmlx_model"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "sdmlx_model"
+    ],
+    [
+      7,
+      7,
+      0,
+      9,
+      0,
+      "sdmlx_model"
+    ],
+    [
+      8,
+      5,
+      0,
+      9,
+      1,
+      "mlx_conditioning"
+    ],
+    [
+      9,
+      5,
+      1,
+      9,
+      2,
+      "mlx_conditioning"
+    ],
+    [
+      10,
+      5,
+      2,
+      9,
+      3,
+      "mlx_latent"
+    ],
+    [
+      11,
+      1,
+      2,
+      9,
+      4,
+      "mlx_vae"
+    ],
+    [
+      12,
+      8,
+      0,
+      9,
+      5,
+      "IMAGE"
+    ],
+    [
+      13,
+      9,
+      4,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      9,
+      0,
+      11,
+      0,
+      "sdmlx_model"
+    ],
+    [
+      15,
+      9,
+      1,
+      11,
+      1,
+      "mlx_conditioning"
+    ],
+    [
+      16,
+      9,
+      2,
+      11,
+      2,
+      "mlx_conditioning"
+    ],
+    [
+      17,
+      9,
+      3,
+      11,
+      3,
+      "mlx_latent"
+    ],
+    [
+      18,
+      1,
+      2,
+      11,
+      4,
+      "mlx_vae"
+    ],
+    [
+      19,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      20,
+      11,
+      1,
+      12,
+      1,
+      "AUDIO"
+    ],
+    [
+      21,
+      12,
+      0,
+      13,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        30,
+        30
+      ]
+    }
+  },
+  "version": 0.4
+}

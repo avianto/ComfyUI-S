@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen Image 2.1 · Turbo r128</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--box:#181e21;--line:#30393d;--ink:#f3f5ef;--soft:#aab8bc;--good:#bdeb9b;--blue:#8ebeff}
+*{box-sizing:border-box}body{margin:0 auto;padding:30px clamp(14px,3vw,52px);max-width:1640px;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav,aside{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,39px);line-height:1.16;letter-spacing:-.04em}h2{font-size:18px;letter-spacing:-.03em}
+header{margin-bottom:24px}header b{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--good)}
+header p,small,footer,aside,.muted{color:var(--soft);font-size:13px}header p{margin-top:5px}
+main{display:grid;grid-template-columns: minmax(0,1.08fr) minmax(465px,.92fr);gap:22px;align-items:start}
+section{min-width:0;background:var(--box);border:1px solid var(--line);border-radius:16px;padding:18px}
+button,a,select{background:#121719;border:1px solid #3b474a;border-radius:8px;color:var(--ink);font:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding:7px 10px}
+button:hover,a:hover,select:hover{border-color:var(--good)}button.active{background:var(--good);color:#182112;border-color:var(--good)}
+nav{justify-content:flex-start;gap:5px}#stage{margin:14px auto;position:relative;overflow:hidden;aspect-ratio:1;border-radius:8px;isolation:isolate;touch-action:none;cursor:ew-resize;background:#0d1012;max-width:78vh}
+#stage img{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;object-fit:contain;user-select:none;transform-origin:var(--x,50%) var(--y,50%);transform:scale(var(--z,1))}
+#cover{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut,50%)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;left:var(--cut,50%);border-left:2px solid white;box-shadow:0 0 5px #0007}
+#divider::after{content:'‹ ›';position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:#fff;color:#111;line-height:30px;text-align:center;width:30px;font-weight:700;border-radius:50%}
+.caption{position:absolute;bottom:10px;padding:5px 10px;border-radius:5px;background:#101416dd;font-size:12px;pointer-events:none}#lc{left:10px}#rc{right:10px}
+#stage.single #cover,#stage.single #divider,#stage.single #lc{display:none}
+#metric{color:var(--good)}#controls{margin-top:12px}.toolbar{display:flex;gap:6px;flex-wrap:wrap}
+#detail{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}
+#stats div{padding:12px;background:#101618;border-radius:9px}#stats strong{font-size:28px;display:block;letter-spacing:-.04em;color:var(--good)}#stats small{display:block}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px}.track{height:7px;border-radius:3px;background:#30393e;overflow:hidden;margin-top:5px}
+.track i{display:block;height:100%;background:#738e98}.track .fast{background:var(--good)}.track .auto{background:var(--blue)}
+.chart{margin-bottom:13px}.chart .row{font-size:13px;margin:5px 0 4px}.chart .row b{font-size:14px}#charts{margin-bottom:22px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{font-size:13px;padding:9px 5px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--soft);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:1px}tr.active td{color:var(--good)}#summary tbody tr{cursor:pointer}#summary tbody tr:hover{background:#222d31}
+#compare{margin-top:12px}#compare button{flex-grow:1}.note{margin-top:12px;color:var(--soft);font-size:13px}details{margin-top:17px}summary{cursor:pointer;font-weight:600}footer{margin-top:18px;max-width:115ch}footer p{margin-bottom:8px}
+@media(max-width:1000px){main{grid-template-columns:1fr}#stage{max-width:680px}section{padding:13px}}
+@media(max-width:580px){body{padding:15px 9px}button,a,select{font-size:12px;padding:6px}#stats strong{font-size:22px}#stats div{padding:9px}section{padding:10px}.caption{font-size:11px;padding:4px}td,th{font-size:12px}#stats{gap:7px}}
+</style>
+<header><div><b>ComfyUI-S · 0.5.45</b><h1>Qwen Image 2.1 · Turbo r128</h1>
+<p>1024 × 1024 · Euler · 8 Schritte · CFG 1 · LoRA-Stärke 1,0</p></div><div id="metric">4 Motive · 4 Varianten · 2 Durchgänge</div></header>
+<main><section>
+<div class="row"><nav id="tabs"></nav><small id="seed"></small></div>
+<div id="stage" tabindex="0" role="slider" aria-label="Trennlinie" aria-valuemin="0" aria-valuemax="100">
+<img id="right" alt=""><div id="cover"><img id="left" alt=""></div><div id="divider"></div>
+<span id="lc" class="caption"></span><span id="rc" class="caption"></span></div>
+<div class="row"><div class="toolbar"><select id="lhs" aria-label="Links"></select><button id="swap" title="Seiten tauschen">⇄</button><select id="rhs" aria-label="Rechts"></select></div>
+<div class="toolbar"><button id="zoom">2,5×</button><button id="reset">Mitte</button></div></div>
+<nav id="compare"><button data-solo="">Teilen</button><button data-solo="A">A</button><button data-solo="B">B</button><button data-solo="C">C</button><button data-solo="D">D</button></nav>
+<aside id="detail"><span>Trennlinie ziehen · Doppelklick für Details</span><div class="toolbar" id="downloads"></div></aside>
+</section>
+<section>
+<h2>Was spart der feste Merge?</h2>
+<div id="stats"></div>
+<div id="charts"></div>
+<div class="row"><h2 id="motif"></h2><small>Pro Bild · warm</small></div>
+<div class="scroll"><table id="summary"><thead><tr><th>Variante</th><th>Sampling</th><th>VAE</th><th>Gesamt</th><th>Spitze</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Eine Zeile zeigt das zugehörige Bild. A und C vergleichen den Merge in BF16. Bei B quantisiert die App das Basismodell beim Laden. Bei D ist die LoRA schon vor der INT8-Konvertierung eingerechnet.</p>
+<details><summary>Alle Bildzeiten in Sekunden</summary><div class="scroll"><table id="all"></table></div></details>
+</section></main>
+<footer><p>Die Bildzeit umfasst Sampling und VAE-Decodierung bei geladenem Modell. Jeder Durchgang lief in einem eigenen Prozess mit einem Aufwärmbild. Die zweite Runde lief in umgekehrter Reihenfolge. Die Balken zeigen Mittelwerte über acht Bilder je Variante und die höchste von macOS erfasste Prozessbelegung einschließlich Laden und Aufwärmen. Die Motivtabelle zeigt den Mittelwert aus zwei Läufen und die höchste während des Bildes beobachtete Belegung im 50-ms-Raster. Alle GB sind dezimal.</p>
+<p>Die Texte wurden mit Qwen3-VL 8B BF16 einmal vorab verarbeitet. Die separate Textverarbeitung, der Modellstart und das Schreiben der PNG-Dateien sind in den Bildzeiten ausgeklammert. Der Bildvergleich zeigt die 16 Original-PNGs aus Runde 1. Alle Varianten verwenden die gleiche Turbo-r128-Kurve und je Motiv denselben Seed. B und D unterscheiden sich zusätzlich im Quantisierungsverfahren. Bei D minimiert der Converter den mittleren quadratischen Fehler pro Zeile.</p></footer>
+<script>
+const {metrics,labels,raw,names,images,jobs}=/*RESULTS*/;
+const $=s=>document.querySelector(s),keys=Object.keys(labels),avg=k=>metrics[k].avg,stage=$('#stage');
+const f=(v,d=2)=>v.toFixed(d).replace('.',','), s=v=>f(v)+' s',g=v=>f(v,1)+' GB';
+let job='fox',solo='',cut=50,zoom=false;
+function summary(){
+ const gain=(a,b)=>f(100*(1-avg(b).time/avg(a).time),1)+' %';
+ $('#stats').innerHTML=[['A','C','BF16'],['B','D','INT8']].map(([a,b,label])=>`<div><small>${label} · ${a} → ${b}</small><strong>${s(avg(a).time-avg(b).time)}</strong><small>${gain(a,b)} kürzere Bildzeit</small></div>`).join('');
+ const bar=(k,v,m)=>`<div class="track"><i class="${k==='D'?'fast':k==='B'?'auto':''}" style="width:${v/m*100}%"></i></div>`;
+ const mt=Math.max(...keys.map(k=>avg(k).time)),mp=Math.max(...keys.map(k=>avg(k).peak));
+ $('#charts').innerHTML='<div class="tracks muted"><span>Ø Bildzeit</span><span>Prozessspitze</span></div>'+keys.map(k=>`<div class="chart"><div class="row"><b>${k} · ${labels[k]}</b><span>${s(avg(k).time)} · ${g(avg(k).peak)}</span></div><div class="tracks">${bar(k,avg(k).time,mt)}${bar(k,avg(k).peak,mp)}</div></div>`).join('');
+ $('#all').innerHTML='<thead><tr><th>Motiv</th>'+keys.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+Object.keys(names).flatMap(n=>[0,1].map(i=>'<tr><td>'+names[n]+' · '+(i+1)+'</td>'+keys.map(k=>'<td>'+f(raw[k][i][n].time)+'</td>').join('')+'</tr>')).join('')+'</tbody>';
+}
+function show(){
+ const a=$('#lhs').value,b=solo||$('#rhs').value;
+ $('#motif').textContent=names[job];$('#seed').textContent='Seed '+jobs[job];
+ stage.classList.toggle('single',!!solo);
+ for(const [sel,id,k] of [['#left','#lc',a],['#right','#rc',b]]){
+  $(sel).src=images[k][job];$(sel).alt=names[job]+' · '+labels[k];$(id).textContent=k+' · '+labels[k];
+ }
+ $('#downloads').replaceChildren(...(solo?[b]:[a,b]).map(k=>{
+  const link=document.createElement('a');link.textContent=k+' ↓ PNG';link.download='Qwen-2.1-'+job+'-'+k+'.png';link.href=images[k][job];return link;
+ }));
+ for(const btn of document.querySelectorAll('#tabs button'))btn.classList.toggle('active',btn.dataset.job===job);
+ for(const btn of document.querySelectorAll('#compare button'))btn.classList.toggle('active',btn.dataset.solo===solo);
+ $('#summary tbody').innerHTML=keys.map(k=>{
+  const v=metrics[k].runs[job];
+  return `<tr data-key="${k}" class="${solo===k?'active':''}"><td>${k} · ${labels[k]}</td><td>${s(v.sample)}</td><td>${s(v.vae)}</td><td>${s(v.time)}</td><td>${g(v.ram)}</td></tr>`;
+ }).join('');
+}
+function setCut(n){cut=Math.min(100,Math.max(0,n));stage.style.setProperty('--cut',cut+'%');stage.setAttribute('aria-valuenow',Math.round(cut))}
+function position(e){
+ const r=stage.getBoundingClientRect();return [(e.clientX-r.left)*100/r.width,(e.clientY-r.top)*100/r.height];
+}
+function toggleZoom(x=50,y=50){
+ zoom=!zoom;stage.style.setProperty('--z',zoom?2.5:1);stage.style.setProperty('--x',x+'%');stage.style.setProperty('--y',y+'%');$('#zoom').textContent=zoom?'1×':'2,5×';
+}
+stage.onpointerdown=e=>{if(!solo){stage.setPointerCapture(e.pointerId);setCut(position(e)[0])}};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))setCut(position(e)[0])};
+stage.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();setCut(cut+(e.key==='ArrowLeft'?-3:3))}};
+stage.ondblclick=e=>toggleZoom(...position(e));$('#zoom').onclick=()=>toggleZoom();$('#reset').onclick=()=>{setCut(50);if(zoom)toggleZoom()};
+for(const k of Object.keys(names)){
+ const btn=document.createElement('button');btn.dataset.job=k;btn.textContent=names[k];btn.onclick=()=>{job=k;show()};$('#tabs').append(btn);
+}
+for(const id of ['#lhs','#rhs']){
+ const el=$(id);keys.forEach(k=>el.add(new Option(k+' · '+labels[k],k)));el.onchange=()=>{solo='';show()};
+}
+$('#lhs').value='B';$('#rhs').value='D';
+$('#swap').onclick=()=>{const l=$('#lhs'),r=$('#rhs');[l.value,r.value]=[r.value,l.value];solo='';show()};
+$('#compare').onclick=e=>{if(e.target.dataset.solo!==undefined){solo=e.target.dataset.solo;show()}};
+$('#summary').onclick=e=>{const el=e.target.closest('tr[data-key]');if(el){solo=el.dataset.key;show()}};
+setCut(50);summary();show();
+</script>
+</html>

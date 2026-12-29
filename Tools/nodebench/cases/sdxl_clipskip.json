@@ -1,0 +1,8 @@
+{"1":{"class_type":"CheckpointLoaderSimple","inputs":{"ckpt_name":"Juggernaut-XL_v9_RunDiffusionPhoto_v2.safetensors"}},
+ "2":{"class_type":"CLIPSetLastLayer","inputs":{"clip":["1",1],"stop_at_clip_layer":-1}},
+ "3":{"class_type":"CLIPTextEncode","inputs":{"clip":["2",0],"text":"a red fox sitting in a snowy forest, photo"}},
+ "4":{"class_type":"CLIPTextEncode","inputs":{"clip":["2",0],"text":"blurry"}},
+ "5":{"class_type":"EmptyLatentImage","inputs":{"width":768,"height":768,"batch_size":1}},
+ "6":{"class_type":"KSampler","inputs":{"model":["1",0],"positive":["3",0],"negative":["4",0],"latent_image":["5",0],"seed":7,"steps":20,"cfg":5,"sampler_name":"euler","scheduler":"normal","denoise":1}},
+ "7":{"class_type":"VAEDecode","inputs":{"samples":["6",0],"vae":["1",2]}},
+ "8":{"class_type":"PreviewImage","inputs":{"images":["7",0]}}}

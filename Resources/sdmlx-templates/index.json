@@ -1,0 +1,905 @@
+[
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "SDXL",
+  "icon": "icon-[lucide--image]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "sdmlx_txt2img",
+    "title": "SDXL: Text to Image",
+    "description": "Create a screen-printed Lisbon travel poster with SDXL.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_txt2img_dmd",
+    "title": "SDXL: Text to Image (DMD2)",
+    "description": "Photograph a red panda in a forest using DMD2 in four steps.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_txt2img_lightning",
+    "title": "SDXL: Text to Image (Lightning)",
+    "description": "Generate a stormy coast and a lighthouse using SDXL Lightning.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_sdxl_faceid",
+    "title": "SDXL: FaceID Plus V2",
+    "description": "Create a coastal portrait with a face reference. FaceID and InsightFace weights are for non-commercial research only.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "FaceID",
+     "IP-Adapter",
+     "Portrait"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_sdxl_controlnet",
+    "title": "SDXL: ControlNet Canny",
+    "description": "Turn a lighthouse photo into a woodblock print. Canny extracts the edges for ControlNet Union ProMax.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "ControlNet",
+     "Canny"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_hires_fix",
+    "title": "SDXL: Hires Fix",
+    "description": "Upscale and sharpen with SDXL using img2img and denoise 0.35.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Upscale"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_hires_fix_dmd",
+    "title": "SDXL: Hires Fix (DMD2)",
+    "description": "Upscale in a few steps with DMD2.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Upscale",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_hires_fix_lightning",
+    "title": "SDXL: Hires Fix (Lightning)",
+    "description": "Upscale with SDXL Lightning.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Upscale",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint",
+    "title": "SDXL: Inpaint",
+    "description": "Paint around the cat’s neck in the Mask Editor and add a knitted scarf with SDXL.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint_dmd",
+    "title": "SDXL: Inpaint (DMD2)",
+    "description": "Inpaint with DMD2 acceleration. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint_lightning",
+    "title": "SDXL: Inpaint (Lightning)",
+    "description": "Inpaint with SDXL Lightning. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint_detailer",
+    "title": "SDXL: Inpaint Detailer",
+    "description": "Crop the masked area, redraw at higher resolution and blend it back in. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Detailer"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint_detailer_dmd",
+    "title": "SDXL: Inpaint Detailer (DMD2)",
+    "description": "Run Inpaint Detailer with DMD2 acceleration. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Detailer",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_inpaint_detailer_lightning",
+    "title": "SDXL: Inpaint Detailer (Lightning)",
+    "description": "Run Inpaint Detailer with SDXL Lightning. Paint a mask around the cat’s neck in the Mask Editor to add a scarf.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Detailer",
+     "Speed"
+    ],
+    "models": [
+     "SDXL"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "FLUX 3 Klein",
+  "icon": "icon-[lucide--wand-sparkles]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "sdmlx_flux3_klein_distilled",
+    "title": "FLUX 3 Klein Distilled BF16 · Text to Image",
+    "description": "Generate a red fox in morning mist with FLUX 3 Image Klein Distilled and the Universal Loader.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "FLUX 3 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux3_klein_distilled_int8",
+    "title": "FLUX 3 Klein Distilled INT8 · Text to Image",
+    "description": "Generate a yellow tram on a rainy evening in Lisbon with the INT8 ConvRot checkpoint.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "FLUX 3 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux3_klein_edit",
+    "title": "FLUX 3 Klein Distilled BF16 · Image Edit",
+    "description": "Repaint a Lisbon tram with a text instruction or load your own photo. Output dimensions follow the reference.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX 3 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux3_klein_edit_int8",
+    "title": "FLUX 3 Klein Distilled INT8 · Image Edit",
+    "description": "Repaint a Lisbon tram with a text instruction or load your own photo. Output dimensions follow the reference.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX 3 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "FLUX.2 Klein",
+  "icon": "icon-[lucide--wand-sparkles]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "sdmlx_flux.2-klein_4b_txt2img",
+    "title": "FLUX.2 Klein 4B: Text to Image",
+    "description": "Generate images from text with FLUX.2 [klein] 4B.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein-9b_txt2img",
+    "title": "FLUX.2 Klein 9B: Text to Image",
+    "description": "Generate images from text with FLUX.2 [klein] 9B.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein_4b_image_edit",
+    "title": "FLUX.2 Klein 4B: Image Edit",
+    "description": "Edit an image using text instructions with the 4B model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein-9b_image_edit",
+    "title": "FLUX.2 Klein 9B: Image Edit",
+    "description": "Edit an image using text instructions with the 9B model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein-9b-kv_image_edit",
+    "title": "FLUX.2 Klein 9B KV: Image Edit",
+    "description": "Edit an image with the fast 9B KV model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein_4b_multi_image_edit",
+    "title": "FLUX.2 Klein 4B: Combine Images",
+    "description": "Combine two references into a new image with the 4B model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein-9b_multi_image_edit",
+    "title": "FLUX.2 Klein 9B: Combine Images",
+    "description": "Combine two references into a new image with the 9B model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein-9b-kv_multi_image_edit",
+    "title": "FLUX.2 Klein 9B KV: Combine Images",
+    "description": "Combine multiple reference images with the 9B KV model.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_flux.2-klein_image_edit_enhanced",
+    "title": "FLUX.2 Klein: Image Edit (Advanced)",
+    "description": "Edit an image with advanced SDMLX Suite controls.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "FLUX.2 Klein"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "MOSS",
+  "icon": "icon-[lucide--leaf]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "SDMLX_MOSS_SFT_BF16",
+    "title": "MOSS Image: Text to Image (SFT)",
+    "description": "Generate with MOSS Image SFT using 50 steps and CFG 3.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "MOSS Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_MOSS_DMD8_BF16",
+    "title": "MOSS Image: Fast (DMD 8 Steps)",
+    "description": "Generate with MOSS Image and DMD Latest using 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image",
+     "Speed"
+    ],
+    "models": [
+     "MOSS Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_MOSS_Inpaint_Detailer",
+    "title": "MOSS Image: Inpaint Detailer",
+    "description": "Paint a mask in the Mask Editor and redraw the area with MOSS using 25 steps and CFG 2.5.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Detailer"
+    ],
+    "models": [
+     "MOSS Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_MOSS_Inpaint_CropStitch",
+    "title": "MOSS Image: Inpaint Crop & Stitch",
+    "description": "Redraw a masked crop with surrounding context in MOSS, then blend it into the original. Use 25 steps and CFG 2.5.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint"
+    ],
+    "models": [
+     "MOSS Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "Qwen Image 2.1",
+  "icon": "icon-[lucide--image-plus]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "sdmlx_qwen21_t2i",
+    "title": "Qwen Image 2.1: Text to Image",
+    "description": "Generate with Qwen Image 2.1 and optional prompt enhancement.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "Qwen Image 2.1"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "Z-Image",
+  "icon": "icon-[lucide--zap]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "Z_Image_Turbo_Standard",
+    "title": "Z-Image Turbo: Text to Image",
+    "description": "Generate images quickly from text with Z-Image Turbo.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "Z-Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "Krea 2",
+  "icon": "icon-[lucide--sparkles]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "sdmlx_krea2_turbo",
+    "title": "Krea 2 Turbo: Text to Image",
+    "description": "Use Krea 2 Turbo (8-bit MLX) with the Qwen3-VL text encoder and 8 steps.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image",
+     "Speed"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_krea2_identity_edit",
+    "title": "Krea 2: Edit a Portrait (Identity Edit V2)",
+    "description": "Use a single reference photo to create a new portrait with Krea 2 Turbo and Identity Edit V2. Keep the framing or change the pose.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit",
+     "Portrait"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_krea2_general_edit_v2",
+    "title": "Krea 2: Image Edit (General Edit V2)",
+    "description": "Change colors, lighting, backgrounds, objects, text, clothing or style with krea2_general_edit_v2, 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_krea2_identity_edit_v2",
+    "title": "Krea 2: Place a Person in a Scene (Identity Edit V2)",
+    "description": "Place the person from Image 2 in the scene from Image 1 while preserving their face. Use krea2_identity_edit_v2, 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Image Edit"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_Krea2_Inpaint_Detailer",
+    "title": "Krea 2: Inpaint Detailer",
+    "description": "Redraw a masked crop at higher resolution with Krea 2 Turbo, then blend it back in. Use 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Detailer"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_Krea2_Inpaint_CropStitch",
+    "title": "Krea 2: Inpaint Crop & Stitch",
+    "description": "Redraw a masked crop with surrounding context in Krea 2 Turbo, then blend it into the original. Use 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_Krea2_AnyPaint",
+    "title": "Krea 2: AnyPaint (Inpaint/Outpaint, Experimental)",
+    "description": "Repaint a mask or extend an image with the community krea2_anypaint LoRA, 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Outpaint",
+     "Experimental"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "SDMLX_Krea2_Inpaint_Edit",
+    "title": "Krea 2: Inpaint Edit (Experimental)",
+    "description": "Fill the mask with black and redraw it with the community krea2_inpaint_edit v2 LoRA, 8 steps and CFG 1.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Inpaint",
+     "Image Edit",
+     "Experimental"
+    ],
+    "models": [
+     "Krea 2"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "LTX-2.3",
+  "icon": "icon-[lucide--film]",
+  "type": "video",
+  "templates": [
+   {
+    "name": "sdmlx_ltx23_distilled_t2v",
+    "title": "LTX-2.3: Text to Video (distilled)",
+    "description": "Generate video from text in 8 steps at half resolution and 3 at full resolution. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "Text to Video"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_distilled_i2v",
+    "title": "LTX-2.3: Image to Video (distilled)",
+    "description": "Animate a starting image from Load Image. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "Image to Video"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_distilled_rife",
+    "title": "LTX-2.3: Text to Video + RIFE",
+    "description": "Generate a video from text and double the frame rate with RIFE. Select LTX-2.3 Distilled or Dev with a Distill LoRA.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "Text to Video"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_dev_t2v",
+    "title": "LTX-2.3: Text to Video (Dev, 30 Steps)",
+    "description": "Generate video at full Dev quality with CFG and STG. Select an LTX-2.3 Dev package such as sulphur dev.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "Text to Video"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_dev_lora",
+    "title": "LTX-2.3: Dev with LoRA",
+    "description": "Add your own LTX LoRAs to the Dev workflow using a LoRA loader. Select an LTX-2.3 Dev package such as sulphur dev.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "LoRA"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_keyframes_experimental",
+    "title": "LTX-2.3: Keyframes (Experimental)",
+    "description": "Generate a video between the first and last images. Select an LTX-2.3 Dev package such as sulphur dev and load the Distill LoRA.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "Experimental"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_faceid",
+    "title": "LTX-2.3: FaceID (Portrait)",
+    "description": "Animate a portrait with FaceID Conditioning and optional ArcFace. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Load the portrait in Load Image, place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "FaceID"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_faceid_compact",
+    "title": "LTX-2.3: Compact FaceID",
+    "description": "Use a single FaceID node for the portrait and LoRA. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "FaceID"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   },
+   {
+    "name": "sdmlx_ltx23_faceid_i2v",
+    "title": "LTX-2.3: FaceID with a Starting Image",
+    "description": "Animate a portrait using a separate starting image. Select LTX-2.3 Distilled or Dev with a Distill LoRA. Place Best_FaceID_v1.0_LoRA in loras/LTX and start the prompt with ref_t2v:.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Video",
+     "FaceID",
+     "Image to Video"
+    ],
+    "models": [
+     "LTX-2.3"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "Ideogram 4.6",
+  "icon": "icon-[lucide--type]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "SDMLX_Ideogram46_T2I",
+    "title": "Ideogram 4.6: Text to Image",
+    "description": "Generate images including lettering with Ideogram 4.6 [dev] (INT8) in 12 steps without CFG. Non-commercial use only.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "Ideogram 4.6"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ },
+ {
+  "moduleName": "default",
+  "category": "SDMLX Suite",
+  "title": "MiniMax H3 Image",
+  "icon": "icon-[lucide--gallery-horizontal-end]",
+  "type": "image",
+  "templates": [
+   {
+    "name": "SDMLX_MiniMaxH3_T2I",
+    "title": "MiniMax H3 Image: Text to Image",
+    "description": "Generate at 2048 × 2048 or larger with MiniMax H3 Image (INT8) in 6 steps without CFG. The model streams from disk in blocks to reduce memory use.",
+    "mediaType": "image",
+    "mediaSubtype": "jpg",
+    "tags": [
+     "Text to Image"
+    ],
+    "models": [
+     "MiniMax H3 Image"
+    ],
+    "username": "SDMLX Suite",
+    "openSource": true
+   }
+  ]
+ }
+]
