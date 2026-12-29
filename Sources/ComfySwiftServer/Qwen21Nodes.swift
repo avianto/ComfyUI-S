@@ -12,6 +12,8 @@ struct FlowPromptInfo {
     var slots: [Int] = []
     /// MOSS edit and control nodes
     var moss: MossConditioning?
+    /// MiniMax H3: adaLN tags of the text tokens when the prompt holds pictures (picture blocks 0, text 1)
+    var minimaxTags: [Int32]?
 }
 
 /// SDMLX Qwen 2.1 Inpaint -> Inpaint Detailer (qwen_setup)

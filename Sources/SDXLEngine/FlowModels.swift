@@ -260,9 +260,7 @@ public final class StandaloneFlowVAE: FlowVAE {
     public static func load(_ url: URL) throws -> StandaloneFlowVAE {
         if MiniMaxH3VAE.isMiniMaxH3(url) {
             let v = try MiniMaxH3VAE(url: url)
-            return StandaloneFlowVAE(family: "minimax_h3", decodeOne: { lat, _ in try v.decode(lat) }, encodeOne: { _ in
-                throw SDXLError.unsupported("MiniMax H3: VAE Encode is unavailable in Swift.")
-            })
+            return StandaloneFlowVAE(family: "minimax_h3", decodeOne: { lat, _ in try v.decode(lat) }, encodeOne: { try v.encode(($0[0] + 1) / 2) })
         }
         let header = safetensorsHeader(url) ?? ""
         if header.contains("decoder.upsamples.") && header.contains("[1152,64,1,3,3]") {
@@ -648,6 +646,8 @@ public final class StandaloneTextEncoder: FlowTextEncoding, Qwen21ReferenceEncod
     public var grounded: ((_ text: String, _ images: [MLXArray]) throws -> MLXArray)?
     /// MOSS edit prompts: prompt with image markers + RGB images [H, W, 3] in [0, 1]
     public var mossGrounded: ((_ prompt: String, _ images: [MLXArray]) throws -> MossGroundedText)?
+    /// MiniMax H3 prompts with pictures: RGB images [H, W, 3] in [0, 1] -> hidden states and adaLN token tags
+    public var minimaxPictures: ((_ prompt: String, _ pictures: [MLXArray]) throws -> (states: MLXArray, tags: [Int32]))?
     public var generator: ((_ prompt: String, _ system: String, _ thinking: Bool, _ maxTokens: Int, _ sampling: TextSampling,
                             _ template: Bool, _ images: [MLXArray], _ progress: (Int, Int) -> Bool) throws -> String)?
     /// Ideogram 4.6 magic prompt (Qwen3-VL-8B + its LoRA): prompt, aspect ratio, reference images (shrunk) and their
@@ -699,10 +699,12 @@ public final class StandaloneTextEncoder: FlowTextEncoding, Qwen21ReferenceEncod
 
     /// Streams its 27 GB from disk for every prompt; nothing stays in memory.
     public static func minimaxH3(weights: URL, tokenizerDir: URL) -> StandaloneTextEncoder {
-        StandaloneTextEncoder(family: "minimax_h3") {
+        let encoder = StandaloneTextEncoder(family: "minimax_h3") {
             let te = try MiniMaxH3TextEncoder(weights: weights, tokenizerDir: tokenizerDir)
             return { try te.encode($0) }
         }
+        encoder.minimaxPictures = { try MiniMaxH3TextEncoder(weights: weights, tokenizerDir: tokenizerDir).encode($0, pictures: $1) }
+        return encoder
     }
 
     public static func zimage(weights: URL, tokenizerDir: URL) -> StandaloneTextEncoder {

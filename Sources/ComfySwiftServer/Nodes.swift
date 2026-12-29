@@ -1540,6 +1540,13 @@ func flowSample(_ ref: FlowRef, _ inputs: [String: Any], _ ctx: NodeContext, ups
         }
     }
     defer { (model as? MossModel)?.conditioning = (nil, nil); (model as? MossModel)?.controlSigma = nil }
+    if let h3 = model as? MiniMaxH3Model {
+        h3.tokenTags = [(pos, posInfo?.minimaxTags), (neg, negInfo?.minimaxTags)].compactMap { context, tags in
+            guard let context, let tags else { return nil }
+            return (context, tags)
+        }
+    }
+    defer { (model as? MiniMaxH3Model)?.tokenTags = [] }
     if let qwen = model as? Qwen21Model, !(posRefs.isEmpty && negRefs.isEmpty) {
         let slots = posInfo?.slots ?? []
         guard slots.count == posRefs.count, negRefs.isEmpty || negRefs.count == posRefs.count else {

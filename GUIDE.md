@@ -519,6 +519,12 @@ The download includes the image model, a Qwen3-VL text encoder and a VAE.
 For the checkpoint’s own noise schedule, set **KSampler** to `lcm` with scheduler `minimax_h3`,
 **6 steps**, **CFG 1** and **Denoise 1**. Choose `simple` for other step counts. Existing workflows keep their settings.
 
+To edit or keep a character, connect one or more **Load Image** nodes to the `images` inputs of
+**MiniMax H3 Image Conditioning** and the VAE to `vae`. The prompt refers to them as `<Picture 1>`,
+`<Picture 2>` and so on, in input order. Width and height 0 take the size of the first picture. The text
+encoder sees each picture at a 1024-pixel short edge, and the image model sees it at a 1024–2048-pixel short edge
+at every step, so each reference makes the steps slower. Without the VAE the pictures only guide the text encoder.
+
 For LoRAs, connect **Load Diffusion Model → Load LoRA (Model Only) → KSampler**.
 Model strength also applies to both Token Refiner blocks if the LoRA includes their weights.
 Changing the LoRA refines the prompt again with the new weights.

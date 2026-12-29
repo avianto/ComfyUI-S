@@ -78,7 +78,7 @@ func suiteHelperNodes(env: Environment) -> [NodeDef] {
         outputs: ["mlx_conditioning"], outputNames: ["conditioning"],
         run: { inputs, _ in
             switch inputs["conditioning"] as? Value {
-            case .flowConditioning(let c, let f, let r, let info)?: return NodeResult(outputs: [.flowConditioning(zeros(like: c), family: f, refs: r, info: info.map { FlowPromptInfo(slots: $0.slots, moss: $0.moss) })])
+            case .flowConditioning(let c, let f, let r, let info)?: return NodeResult(outputs: [zeroedFlowConditioning(c, family: f, refs: r, info: info)])
             case .conditioning(let c)?:
                 var z = SDXLConditioning(context: zeros(like: c.context), pooled: zeros(like: c.pooled), text: "")
                 z.controls = c.controls

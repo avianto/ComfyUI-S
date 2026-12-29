@@ -530,7 +530,7 @@
     "Node name for S&R": "Note"
    },
    "widgets_values": [
-    "MiniMax H3 Image • Text to Image with standard ComfyUI nodes\n\nFiles in the models folder\n  diffusion_models/MiniMax H3/minimax_h3_image_pruned_int8_convrot.safetensors (21 GB)\n  text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors (27 GB, type minimax)\n  vae/minimax_h3_image_vae_fp16.safetensors (1.2 GB)\n\nThis template uses 6 steps, CFG 1, euler and simple. The model works best at about 2048 × 2048 pixels\nor larger. Width and height must be divisible by 32. A value of 0 selects 2048.\nThe text encoder and image model stream from disk one block at a time to reduce memory use.\nReference image editing is unavailable in the Swift version."
+    "MiniMax H3 Image • Text to Image with standard ComfyUI nodes\n\nFiles in the models folder\n  diffusion_models/MiniMax H3/minimax_h3_image_pruned_int8_convrot.safetensors (21 GB)\n  text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors (27 GB, type minimax)\n  vae/minimax_h3_image_vae_fp16.safetensors (1.2 GB)\n\nThis template uses 6 steps, CFG 1, euler and simple. The model works best at about 2048 × 2048 pixels\nor larger. Width and height must be divisible by 32. A value of 0 selects 2048.\nThe text encoder and image model stream from disk one block at a time to reduce memory use.\nFor editing, connect Load Image to images and the VAE to vae on MiniMax H3 Image Conditioning.\nThe prompt names the pictures <Picture 1>, <Picture 2> and so on; 0 for width or height takes the first picture's size."
    ]
   }
  ],

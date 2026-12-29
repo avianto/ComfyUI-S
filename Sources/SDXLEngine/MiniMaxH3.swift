@@ -460,6 +460,12 @@ public final class MiniMaxH3Model: FlowImageModel, ScheduledFlowModel {
         return try MiniMaxH3TextEncoder(weights: textEncoderURL, tokenizerDir: tokenizerDir).encode(text)
     }
 
+    /// A prompt with pictures: hidden states and adaLN token tags (MiniMaxH3TextEncoder.encode(_:pictures:)).
+    public func encodeText(_ text: String, pictures: [MLXArray]) throws -> (states: MLXArray, tags: [Int32]) {
+        guard let textEncoderURL else { throw SDXLError.unsupported("Model loaded without a text encoder. Connect CLIPLoader.") }
+        return try MiniMaxH3TextEncoder(weights: textEncoderURL, tokenizerDir: tokenizerDir).encode(text, pictures: pictures)
+    }
+
     /// The text encoder never stays in memory.
     public func releaseTextEncoder() {}
 

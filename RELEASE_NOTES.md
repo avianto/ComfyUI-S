@@ -4,6 +4,10 @@
 
 Use the [installation guide](GUIDE.md#installing-the-beta) to verify the disk image and install the app. Quit the previous version before replacing it. Keep a backup of your workflows. The app uses an ad hoc signature and has no automatic update feed in this build.
 
+## Changes since the seventh candidate
+
+- MiniMax H3 Image edits with reference pictures: MiniMax H3 Image Conditioning accepts `images` and `vae` as in ComfyUI, and VAE Encode works with the MiniMax H3 VAE. Reference Latent refuses MiniMax H3 conditioning, which in ComfyUI ignores it.
+
 ## Changes since the sixth candidate
 
 - The app uses the English SDXL starter workflow for the default workflow request.

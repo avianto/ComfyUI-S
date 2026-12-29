@@ -99,7 +99,7 @@ func coreNodes(env: Environment, loras: [String], llmFolders: Environment.QwenFo
     }
     add("ConditioningZeroOut", required: ["conditioning"]) { inputs, _ in
         switch inputs["conditioning"] as? Value {
-        case .flowConditioning(let c, let f, let r, let info)?: return NodeResult(outputs: [.flowConditioning(zeros(like: c), family: f, refs: r, info: info.map { FlowPromptInfo(slots: $0.slots, moss: $0.moss) })])
+        case .flowConditioning(let c, let f, let r, let info)?: return NodeResult(outputs: [zeroedFlowConditioning(c, family: f, refs: r, info: info)])
         case .conditioning(let c)?:
             var z = SDXLConditioning(context: zeros(like: c.context), pooled: zeros(like: c.pooled), text: "")
             z.controls = c.controls
@@ -241,6 +241,9 @@ func coreNodes(env: Environment, loras: [String], llmFolders: Environment.QwenFo
     add("ReferenceLatent", required: ["conditioning"]) { inputs, _ in
         guard case .flowConditioning(let c, let f, var refs, let info)? = inputs["conditioning"] as? Value else {
             throw NodeError("Reference Latent needs conditioning from a compatible image model such as FLUX.2 or FLUX 3.")
+        }
+        guard f != "minimax_h3" else {
+            throw NodeError("MiniMax H3 Image takes reference pictures in MiniMax H3 Image Conditioning (images and vae), not Reference Latent.")
         }
         if case .flowLatent(let l, let lf, _)? = inputs["latent"] as? Value {
             guard flowLatentSpace(lf) == flowLatentSpace(f) else { throw NodeError("The reference latent comes from a different model family (\(lf)).") }
@@ -715,6 +718,13 @@ func topLevelRawEntries(_ text: String) -> [String: String] {
 }
 
 /// Encodes with a flow VAE (VAELoader or a flow model's own VAE); nil for SDXL VAEs.
+/// ConditioningZeroOut for flow models: zero text with the same references and prompt layout (Qwen 2.1 slots, MOSS,
+/// MiniMax H3 token tags); the prompt text and its encoder are dropped.
+func zeroedFlowConditioning(_ context: MLXArray, family: String, refs: [MLXArray], info: FlowPromptInfo?) -> Value {
+    .flowConditioning(zeros(like: context), family: family, refs: refs,
+                      info: info.map { FlowPromptInfo(slots: $0.slots, moss: $0.moss, minimaxTags: $0.minimaxTags) })
+}
+
 func flowEncode(_ images: SDXLImages, vae: Any?) throws -> (MLXArray, String)? {
     let t0 = Date()
     var result: (MLXArray, String)?
