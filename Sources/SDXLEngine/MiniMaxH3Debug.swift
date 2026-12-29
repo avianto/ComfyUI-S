@@ -46,4 +46,25 @@ extension MiniMaxH3Debug {
         report.append(String(format: "Peak MLX memory %.1f GB", Double(Memory.peakMemory) / 1e9))
         return report.joined(separator: "\n")
     }
+
+    /// ref: safetensors with vae_input_image, vae_latent_mean (normalized) and vae_logvar from ComfyUI's tiled encode.
+    public static func runVAE(vae: URL, ref: URL) throws -> String {
+        let r = try loadArrays(url: ref)
+        let picture = r["vae_input_image"]![0]
+        let wantMean = r["vae_latent_mean"]!.squeezed(axis: 2), wantLogvar = r["vae_logvar"]!.squeezed(axis: 2)
+        let v = try MiniMaxH3VAE(url: vae)
+        Memory.peakMemory = 0
+        let t0 = Date()
+        let (mean, logvar) = try v.encodeMoments(picture)
+        let normalized = (mean - MLXArray(MiniMaxH3VAE.mean).reshaped(1, 24, 1, 1)) / MLXArray(MiniMaxH3VAE.std).reshaped(1, 24, 1, 1)
+        var report = [String(format: "Encoded %d×%d in %.1f s, latent %@", picture.dim(1), picture.dim(0), Date().timeIntervalSince(t0), "\(mean.shape)")]
+        report.append("  mean (normalized): " + MossDebug.stats(normalized, wantMean))
+        report.append("  log variance: " + MossDebug.stats(logvar, wantLogvar))
+        let sample = try v.encode(picture)
+        report.append("  own sample vs mean: " + MossDebug.stats(sample, normalized))
+        let darker = try v.encodeMoments(picture * 0.8).mean
+        report.append("  fault, picture 20% darker: " + MossDebug.stats((darker - MLXArray(MiniMaxH3VAE.mean).reshaped(1, 24, 1, 1)) / MLXArray(MiniMaxH3VAE.std).reshaped(1, 24, 1, 1), wantMean))
+        report.append(String(format: "Peak MLX memory %.1f GB", Double(Memory.peakMemory) / 1e9))
+        return report.joined(separator: "\n")
+    }
 }

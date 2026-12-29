@@ -1,8 +1,9 @@
 import Foundation
 import XCTest
+import MLX
 @testable import SDXLEngine
 
-final class MiniMaxH3LayoutTests: XCTestCase {
+final class MiniMaxH3Tests: XCTestCase {
     /// ComfyUI MiniMaxH3Tokenizer: "Picture n: " <|vision_start|> picture tokens <|vision_end|> per picture, then the prompt.
     /// The whole vision block carries tag 0.
     func testPictureLayoutMatchesComfyUI() throws {
@@ -25,5 +26,17 @@ final class MiniMaxH3LayoutTests: XCTestCase {
         for span in layout.spans { for i in span.start - 1 ... span.start + span.count { expectedTags[i] = 0 } }
         XCTAssertEqual(layout.tags, expectedTags)
         XCTAssertEqual(layout.tags.filter { $0 == 0 }.count, 6 + 2 + 1 + 2)
+    }
+
+    /// PyTorch F.pad(mode="reflect"): the edge is mirrored without repeating it. Downsample3D pads only bottom and right.
+    func testReflectPadMatchesPyTorch() {
+        let x = MLXArray(0 ..< 12).asType(.float32).reshaped(1, 3, 4, 1)
+        let all = MiniMaxH3VAE.reflectPad(x, top: 1, bottom: 1, left: 1, right: 1).reshaped(5, 6).asArray(Float.self)
+        XCTAssertEqual(Array(all[0 ..< 6]), [5, 4, 5, 6, 7, 6])
+        XCTAssertEqual(Array(all[6 ..< 12]), [1, 0, 1, 2, 3, 2])
+        XCTAssertEqual(Array(all[24 ..< 30]), [5, 4, 5, 6, 7, 6])
+        let corner = MiniMaxH3VAE.reflectPad(x, top: 0, bottom: 1, left: 0, right: 1).reshaped(4, 5).asArray(Float.self)
+        XCTAssertEqual(Array(corner[0 ..< 5]), [0, 1, 2, 3, 2])
+        XCTAssertEqual(Array(corner[15 ..< 20]), [4, 5, 6, 7, 6])
     }
 }

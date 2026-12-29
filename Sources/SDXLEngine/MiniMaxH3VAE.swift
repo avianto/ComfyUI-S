@@ -1,9 +1,10 @@
 // MiniMax H3 Image VAE, decoder: a 24-layer transformer over tiles of 16×16 latents (256×256 pixels) that overlap by at
 // least 4 latents and are blended linearly. Follows ComfyUI's comfy/ldm/minimax/vae.py. The weights (about 0.8 GB) are
-// read for each decode and dropped afterwards.
+// read for each decode and dropped afterwards. The convolutional encoder, for reference pictures, is at the end.
 
 import Foundation
 import MLX
+import MLXRandom
 
 public final class MiniMaxH3VAE {
     let url: URL
@@ -145,5 +146,134 @@ public final class MiniMaxH3VAE {
         }
         guard finite else { throw SDXLError.unsupported("MiniMax H3: image contains invalid values (VAE).") }
         return SDXLImages(pixels: MLXArray(pixels, [1, height, width, 3], dtype: .uint8))
+    }
+}
+
+// MARK: - Encoder, for reference pictures
+
+extension MiniMaxH3VAE {
+    /// The convolutional H3 encoder (ComfyUI EncoderFCN3D + quant_conv) for a single frame. With one frame each causal 3D
+    /// convolution sees zeros before the frame, so only its last temporal tap counts (ComfyUI "causal_zero") and it runs
+    /// as a 2D convolution. Spatial padding is reflect. Computed in FP32.
+    private struct Encoder {
+        let w: [String: MLXArray]
+        let levels: Int, blocks: Int
+
+        init(_ s: BlockStream) throws {
+            var w: [String: MLXArray] = [:]
+            for name in s.entries.keys where name.hasPrefix("encoder.") || name.hasPrefix("quant_conv.") {
+                var t = try s.tensor(name).asType(.float32)
+                if t.ndim == 5 { t = t[0..., 0..., t.dim(2) - 1].transposed(0, 2, 3, 1) }  // [out, in, T, kh, kw] -> [out, kh, kw, in]
+                w[name] = t
+            }
+            guard w["encoder.conv_in.weight"] != nil, w["quant_conv.weight"] != nil else {
+                throw SDXLError.unsupported("This MiniMax H3 Image VAE has no encoder, which reference pictures need.")
+            }
+            var levels = 0, blocks = 0
+            while w["encoder.down.\(levels).block.0.conv1.weight"] != nil { levels += 1 }
+            while w["encoder.down.0.block.\(blocks).conv1.weight"] != nil { blocks += 1 }
+            self.w = w
+            self.levels = levels
+            self.blocks = blocks
+        }
+
+        func conv(_ name: String, _ x: MLXArray, pad: Int = 1) -> MLXArray {
+            conv2d(MiniMaxH3VAE.reflectPad(x, top: pad, bottom: pad, left: pad, right: pad), w[name + ".weight"]!) + w[name + ".bias"]!
+        }
+
+        /// GroupNorm(32, eps 1e-6) then SiLU, the pre-norm of each convolution
+        func normSiLU(_ name: String, _ x: MLXArray) -> MLXArray {
+            let b = x.dim(0), h = x.dim(1), wd = x.dim(2), c = x.dim(3)
+            let g = x.reshaped(b, h, wd, 32, c / 32)
+            let normed = (g - g.mean(axes: [1, 2, 4], keepDims: true)) * rsqrt(g.variance(axes: [1, 2, 4], keepDims: true) + 1e-6)
+            return siluF(normed.reshaped(b, h, wd, c) * w[name + ".weight"]! + w[name + ".bias"]!)
+        }
+
+        /// Normalized pixels [1, H, W, 3] -> moments [1, H/16, W/16, 48] (mean, then log variance)
+        func callAsFunction(_ x: MLXArray) -> MLXArray {
+            var h = conv("encoder.conv_in", x)
+            for level in 0 ..< levels {
+                for block in 0 ..< blocks {
+                    let p = "encoder.down.\(level).block.\(block)."
+                    let shortcut = w[p + "nin_shortcut.weight"] != nil ? conv(p + "nin_shortcut", h, pad: 0) : h
+                    let inner = conv(p + "conv1", normSiLU(p + "norm1", h))
+                    h = conv(p + "conv2", normSiLU(p + "norm2", inner)) + shortcut
+                }
+                let down = "encoder.down.\(level).downsample.conv"
+                if let weight = w[down + ".weight"] {
+                    // stride 2 after padding only the bottom and right edge (ComfyUI Downsample3D)
+                    h = conv2d(MiniMaxH3VAE.reflectPad(h, top: 0, bottom: 1, left: 0, right: 1), weight, stride: .init(2)) + w[down + ".bias"]!
+                }
+            }
+            h = conv("encoder.conv_out", normSiLU("encoder.norm_out", h))
+            return conv("quant_conv", h, pad: 0)
+        }
+    }
+
+    /// Reflect padding of [B, H, W, C] (PyTorch mode "reflect": the edge row is not repeated).
+    static func reflectPad(_ x: MLXArray, top: Int, bottom: Int, left: Int, right: Int) -> MLXArray {
+        func indices(_ n: Int, _ before: Int, _ after: Int) -> MLXArray {
+            MLXArray((-before ..< n + after).map { Int32($0 < 0 ? -$0 : ($0 >= n ? 2 * (n - 1) - $0 : $0)) })
+        }
+        var y = x
+        if top + bottom > 0 { y = y.take(indices(y.dim(1), top, bottom), axis: 1) }
+        if left + right > 0 { y = y.take(indices(y.dim(2), left, right), axis: 2) }
+        return y
+    }
+
+    /// Pixels [H, W, 3] in [0, 1] -> posterior mean and log variance [1, 24, H/16, W/16]. Like ComfyUI's tiled_encode:
+    /// tiles of 256 pixels that overlap by at least 64 pixels, blended linearly in latent space, each tile blended with
+    /// the unblended tiles above and to the left.
+    public func encodeMoments(_ image: MLXArray) throws -> (mean: MLXArray, logvar: MLXArray) {
+        let height = image.dim(0), width = image.dim(1)
+        guard height % 16 == 0, width % 16 == 0 else {
+            throw SDXLError.unsupported("MiniMax H3: picture sides must be multiples of 16 for the VAE (\(width)×\(height)).")
+        }
+        let encoder = try Encoder(try BlockStream(url: url))
+        defer { Memory.clearCache() }
+        let pixels = ((image.asType(.float32) - MLXArray([0.485, 0.456, 0.406] as [Float])) / MLXArray([0.229, 0.224, 0.225] as [Float]))
+            .expandedDimensions(axis: 0)
+        let (ys, th) = Self.tiles(height / 16), (xs, tw) = Self.tiles(width / 16)
+        let tiles: [[MLXArray]] = ys.map { y in
+            xs.map { x in
+                let moments = encoder(pixels[0..., y * 16 ..< (y + th) * 16, x * 16 ..< (x + tw) * 16])
+                eval(moments)
+                return moments
+            }
+        }
+        func blend(_ a: MLXArray, _ b: MLXArray, _ extent: Int, axis: Int) -> MLXArray {
+            let e = min(a.dim(axis), b.dim(axis), extent)
+            guard e > 0 else { return b }
+            var shape = [1, 1, 1, 1]
+            shape[axis] = e
+            let weight = (MLXArray(0 ..< e).asType(.float32) / Float(e)).reshaped(shape)
+            let tail = a.split(indices: [a.dim(axis) - e], axis: axis)[1], head = b.split(indices: [e], axis: axis)
+            return concatenated([tail * (1 - weight) + head[0] * weight, head[1]], axis: axis)
+        }
+        var rows: [MLXArray] = []
+        for i in ys.indices {
+            var row: [MLXArray] = []
+            for j in xs.indices {
+                var tile = tiles[i][j]
+                if i > 0 { tile = blend(tiles[i - 1][j], tile, ys[i - 1] + th - ys[i], axis: 1) }
+                if j > 0 { tile = blend(tiles[i][j - 1], tile, xs[j - 1] + tw - xs[j], axis: 2) }
+                if i + 1 < ys.count { tile = tile[0..., ..<(ys[i + 1] - ys[i])] }
+                if j + 1 < xs.count { tile = tile[0..., 0..., ..<(xs[j + 1] - xs[j])] }
+                row.append(tile)
+            }
+            rows.append(concatenated(row, axis: 2))
+        }
+        let moments = concatenated(rows, axis: 1).transposed(0, 3, 1, 2)
+        eval(moments)
+        return (moments[0..., ..<24], moments[0..., 24...])
+    }
+
+    /// Normalized latent [1, 24, H/16, W/16] of a reference picture: a posterior sample with noise from a fixed seed,
+    /// like ComfyUI (whose PyTorch generator gives other values), or the posterior mean with `sample: false`.
+    public func encode(_ image: MLXArray, sample: Bool = true) throws -> MLXArray {
+        let (mean, logvar) = try encodeMoments(image)
+        var z = mean
+        if sample { z = mean + exp(0.5 * clip(logvar, min: -30, max: 20)) * MLXRandom.normal(mean.shape, key: MLXRandom.key(42)) }
+        return (z - MLXArray(Self.mean).reshaped(1, 24, 1, 1)) / MLXArray(Self.std).reshaped(1, 24, 1, 1)
     }
 }

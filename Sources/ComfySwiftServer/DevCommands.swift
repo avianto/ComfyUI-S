@@ -33,6 +33,11 @@ func runDevCommandIfRequested(args: [String: String], env: Environment) throws {
         print(try MiniMaxH3Debug.runText(weights: URL(fileURLWithPath: w), tokenizerDir: env.qwen21Tokenizer, ref: URL(fileURLWithPath: ref)))
         exit(0)
     }
+    if let vae = args["h3-vae-test"], let ref = args["ref"] {
+        // Development: MiniMax H3 VAE encoder against ComfyUI (see MiniMaxH3Debug)
+        print(try MiniMaxH3Debug.runVAE(vae: URL(fileURLWithPath: vae), ref: URL(fileURLWithPath: ref)))
+        exit(0)
+    }
     if let ref = args["sdxl-adapter-test"], let pkg = args["package"], let m = args["adapter-models"] {
         // Development: ControlNet / IP-Adapter / FaceID / LoRA schedule against the Suite (Tools/sdxl-adapter-tests), CPU only
         print(try AdapterDebug.run(ref: URL(fileURLWithPath: ref), package: URL(fileURLWithPath: pkg), configs: env.configDir, models: URL(fileURLWithPath: m)))
