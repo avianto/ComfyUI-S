@@ -28,6 +28,11 @@ func runDevCommandIfRequested(args: [String: String], env: Environment) throws {
         print(try MossDebug.runText(weights: URL(fileURLWithPath: w), tokenizer: URL(fileURLWithPath: tok), ref: URL(fileURLWithPath: ref), prompt: "a red fox sitting in a snowy forest, photo"))
         exit(0)
     }
+    if let w = args["h3-text-test"], let ref = args["ref"] {
+        // Development: MiniMax H3 text encoder with a picture against ComfyUI (see MiniMaxH3Debug)
+        print(try MiniMaxH3Debug.runText(weights: URL(fileURLWithPath: w), tokenizerDir: env.qwen21Tokenizer, ref: URL(fileURLWithPath: ref)))
+        exit(0)
+    }
     if let ref = args["sdxl-adapter-test"], let pkg = args["package"], let m = args["adapter-models"] {
         // Development: ControlNet / IP-Adapter / FaceID / LoRA schedule against the Suite (Tools/sdxl-adapter-tests), CPU only
         print(try AdapterDebug.run(ref: URL(fileURLWithPath: ref), package: URL(fileURLWithPath: pkg), configs: env.configDir, models: URL(fileURLWithPath: m)))

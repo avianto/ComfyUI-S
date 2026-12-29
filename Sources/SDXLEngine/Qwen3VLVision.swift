@@ -188,31 +188,14 @@ public final class Qwen3VLVision {
     return (0.5 * f * (1 + erf(f / Float(2).squareRoot()))).asType(x.dtype)
 }
 
-extension ZImageTextEncoder {
-    struct GroundedInputs {
-        let x: MLXArray, rc: MLXArray, rs: MLXArray
-        let deep: [MLXArray]
-        let ids: [Int32]
-        /// M-RoPE position of the next token (text after the prompt: all three axes equal)
-        let nextPosition: Int
-    }
-
-    /// Embeddings (image tokens spliced in), M-RoPE tables and DeepStack additions of an image-grounded chat text.
-    func groundedInputs(text: String, images: [MLXArray], vision: Qwen3VLVision) -> GroundedInputs {
-        var visual: [(MLXArray, [MLXArray], (Int, Int))] = images.map { vision.encode($0) }
-        let raw = tokenizer.encode(text)
-        var ids: [Int32] = [], spans: [(start: Int, count: Int, gh: Int, gw: Int)] = []
-        for tok in raw {
-            if tok == 151655, spans.count < visual.count {
-                let (gh, gw) = visual[spans.count].2
-                spans.append((ids.count, gh * gw / 4, gh, gw))
-                ids += Array(repeating: tok, count: gh * gw / 4)
-            } else { ids.append(tok) }
-        }
-        visual = Array(visual.prefix(spans.count))
-        let l = ids.count
+extension Qwen3VLVision {
+    /// Splices the image tokens into the prompt embeddings [1, L, D] and builds the interleaved M-RoPE tables and the
+    /// DeepStack additions. `spans`: the image token runs of the prompt; `visual`: `encode` output per span.
+    static func ground(_ embeddings: MLXArray, spans: [(start: Int, count: Int, gh: Int, gw: Int)], visual: [(MLXArray, [MLXArray], (Int, Int))],
+                       headDim: Int, ropeBase: Float) -> (x: MLXArray, rc: MLXArray, rs: MLXArray, deep: [MLXArray], nextPosition: Int) {
+        let l = embeddings.dim(1)
+        var x = embeddings
         // embeddings with the image tokens spliced in
-        var x = w["embed_tokens.weight"]!.rows(MLXArray(ids)).reshaped(1, l, -1)
         var parts: [MLXArray] = [], cursor = 0
         for (s, v) in zip(spans, visual) {
             if s.start > cursor { parts.append(x[0..., cursor ..< s.start]) }
@@ -262,7 +245,35 @@ extension ZImageTextEncoder {
                 deep.append(concatenated(add, axis: 0).expandedDimensions(axis: 0))
             }
         }
-        return GroundedInputs(x: x, rc: rc, rs: rs, deep: deep, ids: ids, nextPosition: l == 0 ? 0 : Int(pos[0][l - 1]) + 1)
+        return (x, rc, rs, deep, l == 0 ? 0 : Int(pos[0][l - 1]) + 1)
+    }
+}
+
+extension ZImageTextEncoder {
+    struct GroundedInputs {
+        let x: MLXArray, rc: MLXArray, rs: MLXArray
+        let deep: [MLXArray]
+        let ids: [Int32]
+        /// M-RoPE position of the next token (text after the prompt: all three axes equal)
+        let nextPosition: Int
+    }
+
+    /// Embeddings (image tokens spliced in), M-RoPE tables and DeepStack additions of an image-grounded chat text.
+    func groundedInputs(text: String, images: [MLXArray], vision: Qwen3VLVision) -> GroundedInputs {
+        var visual: [(MLXArray, [MLXArray], (Int, Int))] = images.map { vision.encode($0) }
+        let raw = tokenizer.encode(text)
+        var ids: [Int32] = [], spans: [(start: Int, count: Int, gh: Int, gw: Int)] = []
+        for tok in raw {
+            if tok == 151655, spans.count < visual.count {
+                let (gh, gw) = visual[spans.count].2
+                spans.append((ids.count, gh * gw / 4, gh, gw))
+                ids += Array(repeating: tok, count: gh * gw / 4)
+            } else { ids.append(tok) }
+        }
+        visual = Array(visual.prefix(spans.count))
+        let x = w["embed_tokens.weight"]!.rows(MLXArray(ids)).reshaped(1, ids.count, -1)
+        let g = Qwen3VLVision.ground(x, spans: spans, visual: visual, headDim: headDim, ropeBase: ropeBase)
+        return GroundedInputs(x: g.x, rc: g.rc, rs: g.rs, deep: g.deep, ids: ids, nextPosition: g.nextPosition)
     }
 
     /// Hidden states of an image-grounded prompt. `text` is the full chat text with one

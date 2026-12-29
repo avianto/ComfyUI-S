@@ -73,7 +73,45 @@ public final class MiniMaxH3TextEncoder {
         return try encode(ids: ids)
     }
 
-    func encode(ids: [Int32]) throws -> MLXArray {
+    typealias PictureSpan = (start: Int, count: Int, gh: Int, gw: Int)
+
+    /// Hidden states and adaLN token tags (picture blocks 0, text 1) of "Picture n: " + a vision block per picture,
+    /// then the prompt (ComfyUI MiniMaxH3Tokenizer with picture_label "Picture %d: "). `pictures`: [H, W, 3] in [0, 1]
+    /// at the size the vision tower should see. The vision tower is read for this call and dropped afterwards.
+    public func encode(_ prompt: String, pictures: [MLXArray]) throws -> (states: MLXArray, tags: [Int32]) {
+        guard !pictures.isEmpty else {
+            let states = try encode(prompt)
+            return (states, [Int32](repeating: 1, count: states.dim(1)))
+        }
+        let vision = try Qwen3VLVision(url: url)
+        let visual = pictures.map { vision.encode($0) }
+        let layout = try pictureLayout(prompt, grids: visual.map { $0.2 })
+        return (try encode(ids: layout.ids, spans: layout.spans, visual: visual), layout.tags)
+    }
+
+    func pictureLayout(_ prompt: String, grids: [(Int, Int)]) throws -> (ids: [Int32], spans: [PictureSpan], tags: [Int32]) {
+        guard let tokenizer else { throw SDXLError.unsupported("MiniMax H3: pictures need the tokenizer.") }
+        let promptIds = tokenizer.encode(prompt)
+        guard promptIds.count <= Self.maximumTokens else {
+            throw SDXLError.unsupported("MiniMax H3: prompt too long (\(promptIds.count) tokens, maximum \(Self.maximumTokens)).")
+        }
+        var ids: [Int32] = [], spans: [PictureSpan] = []
+        for (i, (gh, gw)) in grids.enumerated() {
+            ids += tokenizer.encode("Picture \(i + 1): ") + [Self.visionStart]
+            spans.append((ids.count, gh * gw / 4, gh, gw))
+            ids += [Int32](repeating: Self.imagePad, count: gh * gw / 4) + [Self.visionEnd]
+        }
+        ids += promptIds
+        var tags = [Int32](repeating: 1, count: ids.count)
+        // the whole vision block, including <|vision_start|> and <|vision_end|> (ComfyUI token_tags_from_embeds_info)
+        for s in spans { for i in s.start - 1 ... s.start + s.count { tags[i] = 0 } }
+        return (ids, spans, tags)
+    }
+
+    static let visionStart: Int32 = 151652, visionEnd: Int32 = 151653, imagePad: Int32 = 151655
+
+    /// `spans` and `visual` (Qwen3VLVision.encode output per span) splice pictures in with M-RoPE and DeepStack.
+    func encode(ids: [Int32], spans: [PictureSpan] = [], visual: [(MLXArray, [MLXArray], (Int, Int))] = []) throws -> MLXArray {
         let stream = try BlockStream(url: url)
         stream.int8GPU = int8GPU
         defer { stream.finish(); Memory.clearCache() }
@@ -83,6 +121,12 @@ public final class MiniMaxH3TextEncoder {
         }
         let headDim = 128, heads = qs[0] / headDim, kvHeads = ks[0] / headDim, t = ids.count
         var x = try stream.rows("model.embed_tokens.weight", ids).asType(h3Float).reshaped(1, t, -1)
+        var grounding: (rc: MLXArray, rs: MLXArray, deep: [MLXArray])?
+        if !spans.isEmpty {
+            let g = Qwen3VLVision.ground(x, spans: spans, visual: visual, headDim: headDim, ropeBase: 5_000_000)
+            x = g.x
+            grounding = (g.rc, g.rs, g.deep)
+        }
         var flight = InFlight()
         for i in 0 ..< layers {
             let w = try stream.block("model.layers.\(i).")
@@ -91,7 +135,9 @@ public final class MiniMaxH3TextEncoder {
                 h3Linear(w, "self_attn.\(name)_proj", h).reshaped(1, t, n, headDim).transposed(0, 2, 1, 3)
             }
             func rope(_ v: MLXArray) -> MLXArray {
-                MLXFast.RoPE(v, dimensions: headDim, traditional: false, base: 5_000_000, scale: 1, offset: 0)
+                guard let grounding else { return MLXFast.RoPE(v, dimensions: headDim, traditional: false, base: 5_000_000, scale: 1, offset: 0) }
+                let f = v.asType(.float32), halves = f.split(parts: 2, axis: -1)
+                return (f * grounding.rc + concatenated([-halves[1], halves[0]], axis: -1) * grounding.rs).asType(v.dtype)
             }
             let h = h3Norm(x, w, "input_layernorm", eps: 1e-6)
             let q = rope(h3Norm(split("q", heads, h), w, "self_attn.q_norm", eps: 1e-6))
@@ -101,6 +147,7 @@ public final class MiniMaxH3TextEncoder {
             x = x + h3Linear(w, "self_attn.o_proj", a.transposed(0, 2, 1, 3).reshaped(1, t, -1))
             let y = h3Norm(x, w, "post_attention_layernorm", eps: 1e-6)
             x = x + h3Linear(w, "mlp.down_proj", siluF(h3Linear(w, "mlp.gate_proj", y)) * h3Linear(w, "mlp.up_proj", y))
+            if let grounding, i < grounding.deep.count { x = x + grounding.deep[i] }
             flight.push(x)
         }
         eval(x)
